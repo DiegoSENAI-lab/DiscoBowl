@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05020a">
+  <meta name="description" content="Conheça as pessoas por trás do projeto DiscoBowl.">
+  <title>DiscoBowl | Nossa Equipe</title>
+
+  <!-- Arquivos que já existem no seu projeto -->
+  <link rel="stylesheet" href="tipografia.css">
+  <link rel="stylesheet" href="navbar.css">
+  <!-- Estilos exclusivos desta página -->
+  <link rel="stylesheet" href="equipe.css">
+  <script src="menu.js" defer></script>
+  <link rel="stylesheet" href="libras.css">
+  <script src="libras.js" defer></script>
+</head>
+<body class="db-page-equipe">
+  <!-- Navbar adaptada do próprio site DiscoBowl -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html#inicio" aria-label="DiscoBowl — página inicial">
+        <img src="IMG/Icons Disco/logo site.png" width="180" height="60" alt="DiscoBowl">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="times_index.html">Competição</a>
+        <a href="revista.html">Revista</a>
+        <a href="eventos.html" >Eventos</a>
+        <a href="equipe.html" aria-current="page">Sobre Nós</a>
+      </nav>
+      <a class="header-cta" href="index.html#reserva" rel="noopener noreferrer">Reserva</a>
+      <button type="button" class="menu-trigger" id="menuTrigger" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu para celular" inert>
+      <a href="index.html">Sobre <span aria-hidden="true">↘</span></a>
+      <a href="times_index.html">Competição <span aria-hidden="true">↘</span></a>
+      <a href="revista.html">Revista <span aria-hidden="true">↘</span></a>
+      <a href="eventos.html">Eventos <span aria-hidden="true">↘</span></a>
+      <a href="equipe.html">Sobre Nós <span aria-hidden="true" aria-current="page">↘</span></a>
+      <a class="mobile-menu__cta" href="index.html#reserva" rel="noopener noreferrer" style="font-size: 20px;">Reserva </a>
+    </nav>
+  </header>
+  <button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Fechar menu" hidden></button>
+
+  <main class="equipe-page" id="conteudo">
+    <div class="equipe-page__grid" aria-hidden="true"></div>
+
+    <!-- Apresentação curta -->
+    <section class="equipe-hero container-equipe" aria-labelledby="titulo-equipe">
+      <p class="equipe-tag"><span class="equipe-tag__dot"></span> POR TRÁS DA DISCOBOWL <span class="equipe-tag__line"></span> 2026</p>
+      <h1 id="titulo-equipe">Nossa <em>Equipe.</em></h1>
+      <p class="equipe-hero__descricao">Quatro pessoas, diferentes talentos e uma ideia em comum: transformar criatividade em experiências inesquecíveis.</p>
+      <div class="equipe-hero__orb" aria-hidden="true"><span>✳</span></div>
+    </section>
+
+    <!-- Quatro retratos recortados para preencher melhor os cards. -->
+    <section class="integrantes container-equipe" aria-labelledby="titulo-integrantes">
+      <div class="equipe-section-heading">
+        <div>
+          <p class="equipe-kicker">01 / QUEM SOMOS</p>
+          <h2 id="titulo-integrantes">Conheça os <em>integrantes</em></h2>
+        </div>
+        <span class="equipe-count">04 <small>PESSOAS</small></span>
+      </div>
+
+      <div class="integrantes-grid">
+        <article class="integrante-card">
+          <div class="integrante-card__foto">
+            <!-- FOTO 1: substitua o src pelo caminho correto -->
+            <img src="IMG/equipe/diego.png" alt="Retrato de André" loading="lazy" onerror="this.hidden=true">
+            <div class="foto-espaco" aria-hidden="true"><span class="foto-espaco__simbolo">+</span><span>FOTO 01</span><small>SUBSTITUIR IMAGEM</small></div>
+            <span class="integrante-card__numero">01 / 04</span>
+          </div>
+          <div class="integrante-card__info"><h3>Diego</h3><p>Líder/ Programador</p><span aria-hidden="true">✳</span></div>
+        </article>
+
+        <article class="integrante-card">
+          <div class="integrante-card__foto">
+            <!-- FOTO 2 -->
+            <img src="IMG/equipe/andre.png" alt="Retrato de Murilo" loading="lazy" onerror="this.hidden=true">
+            <div class="foto-espaco" aria-hidden="true"><span class="foto-espaco__simbolo">+</span><span>FOTO 02</span><small>SUBSTITUIR IMAGEM</small></div>
+            <span class="integrante-card__numero">02 / 04</span>
+          </div>
+          <div class="integrante-card__info"><h3>André</h3><p>Designer</p><span aria-hidden="true">✳</span></div>
+        </article>
+
+        <article class="integrante-card">
+          <div class="integrante-card__foto">
+            <!-- FOTO 3 -->
+            <img src="IMG/equipe/joao.png" alt="Retrato de João" loading="lazy" onerror="this.hidden=true">
+            <div class="foto-espaco" aria-hidden="true"><span class="foto-espaco__simbolo">+</span><span>FOTO 03</span><small>SUBSTITUIR IMAGEM</small></div>
+            <span class="integrante-card__numero">03 / 04</span>
+          </div>
+          <div class="integrante-card__info"><h3>João</h3><p>Programador/ Auxiliar</p><span aria-hidden="true">✳</span></div>
+        </article>
+
+        <article class="integrante-card">
+          <div class="integrante-card__foto">
+            <!-- FOTO 4 -->
+            <img src="IMG/equipe/murilo.png" alt="Retrato de Diego" loading="lazy" onerror="this.hidden=true">
+            <div class="foto-espaco" aria-hidden="true"><span class="foto-espaco__simbolo">+</span><span>FOTO 04</span><small>SUBSTITUIR IMAGEM</small></div>
+            <span class="integrante-card__numero">04 / 04</span>
+          </div>
+          <div class="integrante-card__info"><h3>Murilo</h3><p>Designer/ Editor de Vídeo</p><span aria-hidden="true">✳</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOTO 5: foto de todo o grupo -->
+    <section class="equipe-juntos container-equipe" aria-labelledby="titulo-juntos">
+      <div class="equipe-juntos__heading">
+        <p class="equipe-kicker">02 / NOSSA CONEXÃO</p>
+        <h2 id="titulo-juntos">Juntos, fazemos <em>acontecer.</em></h2>
+        <p>Uma equipe, muitas ideias e a vontade de criar algo especial.</p>
+      </div>
+      <figure class="equipe-juntos__foto">
+        <!-- Foto coletiva completa, sem corte de imagem. -->
+        <img src="IMG/equipe/discobowl_membros_site.png" alt="Foto com todos os integrantes da equipe" loading="lazy" onerror="this.hidden=true">
+        <div class="foto-espaco foto-espaco--grupo" aria-hidden="true"><span class="foto-espaco__simbolo">+</span><span>FOTO DE TODA A EQUIPE</span><small>SUBSTITUIR IMAGEM</small></div>
+        <figcaption>DISCOBOWL <span>✳</span> NOSSA EQUIPE</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <footer class="equipe-footer"><span>© 2026 DISCOBOWL</span><span>CRIATIVIDADE EM EQUIPE <b>✳</b></span></footer>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+</body>
+</html>

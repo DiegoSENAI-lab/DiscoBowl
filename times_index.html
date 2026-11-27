@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080611">
+  <meta name="description" content="Conheça os vinis das equipes Arraias, Celestes e Faraônicas da DiscoBowl.">
+  <title>DiscoBowl | Coleção de Vinis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=DM+Mono:wght@400;500&family=Shrikhand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="time_estilo.css?v=20261122-flip-responsivo">
+  <script src="times_scrpt.js?v=20261122-flip-responsivo" defer></script>
+  <script src="menu.js" defer></script>
+  <link rel="stylesheet" href="tipografia.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="libras.css">
+  <script src="libras.js" defer></script>
+</head>
+<body class="db-page-times">
+  <main class="disco-stage" aria-label="Coleção de vinis DiscoBowl">
+    <div class="disco-grid" aria-hidden="true"></div>
+    <div class="disco-stars" aria-hidden="true"></div>
+
+    <!-- NAVBAR PRINCIPAL: logo + links; no celular os links ficam no menu hambúrguer. -->
+      <!-- Menu principal compartilhado: estilos navbar.css, comportamento menu.js. -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html#inicio" aria-label="DiscoBowl — página inicial">
+        <img src="IMG/Icons Disco/logo site.png" width="180" height="60" alt="DiscoBowl">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="times_index.html" aria-current="page">Competição</a>
+        <a href="revista.html">Revista</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="equipe.html">Sobre Nós</a>
+      </nav>
+      <a class="header-cta" href="index.html#reserva" rel="noopener noreferrer">Reserva</a>
+      <button type="button" class="menu-trigger" id="menuTrigger" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu para celular" inert>
+      <a href="index.html#sobre">Sobre <span aria-hidden="true">↘</span></a>
+      <a href="times_index.html" aria-current="page">Competição <span aria-hidden="true">↘</span></a>
+      <a href="revista.html">Revista <span aria-hidden="true">↘</span></a>
+      <a href="eventos.html">Eventos <span aria-hidden="true">↘</span></a>
+      <a href="equipe.html">Sobre Nós <span aria-hidden="true">↘</span></a>
+      <a class="mobile-menu__cta" href="index.html#reserva" rel="noopener noreferrer" style="font-size: 20px;">Reserva</a>
+    </nav>
+  </header>
+  <button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Fechar menu" hidden></button>
+    <!-- Mesmo menu suspenso da página inicial index.html. -->
+    
+    
+
+    <!-- Barra secundária: título CENTRAL da página e contador à direita. -->
+    <div class="navbar navbar--secondary">
+      <p class="navbar__title">COLEÇÃO DE VINIS <span class="navbar__star">✦</span> DISCOBOWL</p>
+      <span class="navbar__count" aria-label="Disco atual"><strong id="album-count">01</strong> / 03</span>
+    </div>
+
+    <h1 class="sr-only">Coleção de Vinis DiscoBowl</h1>
+
+    <section class="showcase" aria-label="Disco selecionado">
+      <div class="album-info" aria-live="polite" aria-atomic="true">
+        <p class="album-info__number" id="album-number">LP 01</p>
+        <h3 class="album-info__title" id="album-name">ARRAIAS</h3>
+        <p class="album-info__description" id="album-description">Azul elétrico. Mergulho sem volta.</p>
+      </div>
+
+      <!-- Neon: DESKTOP atrás da capa, TABLET/CELULAR acima do card para não colidir. -->
+      <div class="lp-visual">
+        <h2 class="giant-title" id="giant-title" aria-hidden="true">ARRAIAS</h2>
+        <div class="lp-wrap">
+          <div class="vinyl" aria-hidden="true">
+            <div class="vinyl-disc"><div class="vinyl-label"></div></div>
+          </div>
+          <button class="lp-card" type="button" aria-label="ARRAIAS: mostrar contracapa" aria-pressed="false">
+            <span class="lp-inner" data-flipped="false">
+              <span class="lp-face lp-front">
+                <img id="cover-front" src="IMG/Discos/Artes/Arraias_capa_arte.webp" alt="Capa do vinil ARRAIAS" draggable="false">
+              </span>
+              <span class="lp-face lp-back">
+                <img id="cover-back" src="IMG/Discos/Artes/Arraias_contra_arte.webp" alt="Contracapa do vinil ARRAIAS" draggable="false">
+              </span>
+            </span>
+          </button>
+        </div>
+        <!-- Ações abaixo da capa de vinil, próximas ao disco selecionado. -->
+        <div class="controls__actions">
+          <button class="action action--outline" id="explore-albums" type="button">PRÓXIMO DISCO</button>
+          <button class="action action--primary" id="flip-album" type="button">↻ VIRAR DISCO</button>
+        </div>
+      </div>
+
+      <div class="flip-hint">
+        <!-- Desktop: somente indicador visual, como no layout original. -->
+        <div class="flip-status flip-status--desktop" role="status" aria-live="polite">
+          <span class="is-active" data-side="front">FRENTE</span>
+          <span data-side="back">VERSO</span>
+        </div>
+
+        <!-- Tablet/celular: cada lado da capa pode ser selecionado. -->
+        <div class="flip-status flip-status--interactive" role="group" aria-label="Escolher o lado da capa">
+          <button class="flip-side is-active" type="button" data-side="front" aria-pressed="true">FRENTE</button>
+          <button class="flip-side" type="button" data-side="back" aria-pressed="false">VERSO</button>
+        </div>
+        <p style="font-size: 15px;">↻ CLIQUE NA CAPA PARA VIRAR</p>
+      </div>
+    </section>
+
+    <footer class="controls">
+      <nav class="album-nav" aria-label="Navegar entre os discos">
+        <button class="nav-arrow" id="previous-album" type="button" aria-label="Disco anterior">‹</button>
+        <div class="album-thumbnails" role="group" aria-label="Selecionar disco">
+          <button class="thumbnail is-active" type="button" data-album="0" aria-label="Selecionar ARRAIAS" aria-pressed="true">
+            <img src="IMG/Discos/Artes/Arraias_capa_arte.webp" alt="">
+          </button>
+          <button class="thumbnail" type="button" data-album="1" aria-label="Selecionar CELESTES" aria-pressed="false">
+            <img src="IMG/Discos/Artes/Unicornio_capa_arte.webp" alt="">
+          </button>
+          <button class="thumbnail" type="button" data-album="2" aria-label="Selecionar FARAÔNICAS" aria-pressed="false">
+            <img src="IMG/Discos/Artes/Faraó_capa_arte.webp" alt="">
+          </button>
+        </div>
+        <button class="nav-arrow" id="next-album" type="button" aria-label="Próximo disco">›</button>
+      </nav>
+      <p class="scroll-hint" style="font-size: 20px;">ROLE OU USE AS SETAS PARA DESCOBRIR</p>
+
+    </footer>
+  </main>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+</body>
+</html>

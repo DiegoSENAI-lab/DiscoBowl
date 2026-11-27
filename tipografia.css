@@ -1,0 +1,160 @@
+/* ============================================================================
+   DISCOBOWL — CENTRAL DE TIPOGRAFIA
+   ALTERE OS VALORES AQUI. NÃO PRECISA MODIFICAR O HTML.
+   Caminhos reais: Aqui_IA/Fonte/milany/ e Aqui_IA/Fonte/nexa/
+   A NAVBAR possui família, tamanho e peso INDEPENDENTES das demais fontes.
+   ============================================================================ */
+
+/* 1) FONTES LOCAIS — arquivos presentes na pasta Fonte */
+@font-face {
+  font-family: 'Milany';
+  src: url('Fontes/milany/milany-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nexa';
+  src: url('Fontes/nexa/nexa-extralight.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nexa';
+  src: url('Fontes/nexa/nexa-heavy.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DiscoBowl Nav';
+  src: url('Fontes/nexa/nexa-heavy.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+/* 2) PAINEL DE CONTROLE — MODIFIQUE SOMENTE OS VALORES ABAIXO */
+:root {
+  /* FONTES: troque a família somente se quiser mudar o estilo. */
+  --db-fonte-texto: "Nexa", Arial, sans-serif;
+  --db-fonte-titulo: "Milany", Georgia, cursive;
+  --db-fonte-navbar: "DiscoBowl Nav", Arial, sans-serif;
+
+  /* NAVBAR DESKTOP — INDEPENDENTE de qualquer outra fonte do site. */
+  --db-navbar-tamanho: 13px;          /* Sobre, Competição, Cardápio etc. */
+  --db-navbar-peso: 700;              /* espessura dos links */
+  --db-navbar-botao-tamanho: 13px;    /* botão COMO CHEGAR */
+  --db-navbar-mobile-tamanho: 19px;  /* links no menu hambúrguer */
+  --db-navbar-mobile-botao: 12px;    /* botão rosa do menu móvel */
+
+  /* INDEX — página inicial */
+  --db-index-titulo-capa: clamp(56px, 7.7vw, 119px);
+  --db-index-titulo-secoes: clamp(45px, 6.1vw, 85px);
+  --db-index-titulo-card: clamp(22px, 2.3vw, 34px);
+  --db-index-titulo-final: clamp(48px, 6.4vw, 96px);
+  --db-index-descricoes: clamp(20px, 1.12vw, 17px);
+  --db-index-textos-pequenos: 18px;
+  --db-index-textos-cards: 20px;
+  --db-index-texto-rodape: 15px;
+
+  /* EVENTOS — página de eventos */
+  --db-eventos-titulo-capa: clamp(48px, 5vw, 72px);
+  --db-eventos-titulo-secoes: clamp(36px, 3.5vw, 48px);
+  --db-eventos-titulo-cards: 24px;
+  --db-eventos-texto: 16px;
+
+  /* TIMES — página da coleção de vinis */
+  --db-times-texto-descricao: clamp(12px, 1vw, 14px);
+  --db-times-texto-menu-secundario: clamp(11px, 1.18vw, 18px);
+}
+
+/* 3) NAVBAR — isolada; mudar --db-index-descricoes não altera esses links. */
+.site-header .main-nav,
+.site-header .main-nav a,
+.site-header .header-cta {
+  font-family: var(--db-fonte-navbar);
+  font-weight: var(--db-navbar-peso);
+  font-size: var(--db-navbar-tamanho);
+  line-height: 1.5;
+}
+.site-header .header-cta {font-size: var(--db-navbar-botao-tamanho);}
+.mobile-menu a:not(.btn):not(.mobile-menu__cta) {
+  font-family: var(--db-fonte-navbar);
+  font-size: var(--db-navbar-mobile-tamanho);
+  line-height: 1.3;
+}
+.mobile-menu .btn,
+.mobile-menu .mobile-menu__cta {
+  font-family: var(--db-fonte-navbar);
+  font-size: var(--db-navbar-mobile-botao);
+  line-height: 1.4;
+}
+
+/* 4) INDEX — cada área lê sua variável específica. */
+.db-page-index {font-family: var(--db-fonte-texto);}
+.db-page-index h1,
+.db-page-index h2,
+.db-page-index h3 {font-family: var(--db-fonte-titulo);}
+.db-page-index .hero h1 {font-size: var(--db-index-titulo-capa);}
+.db-page-index .intro-section h2,
+.db-page-index .section-heading h2,
+.db-page-index .experience-copy h2,
+.db-page-index .food-copy h2,
+.db-page-index .events-heading h2,
+.db-page-index .visit-section h2 {font-size: var(--db-index-titulo-secoes);}
+.db-page-index .closing-banner h2 {font-size: var(--db-index-titulo-final);}
+.db-page-index .attraction-card__copy h3 {font-size: var(--db-index-titulo-card);}
+.db-page-index .hero__copy,
+.db-page-index .intro-section__body p,
+.db-page-index .experience-copy > p,
+.db-page-index .food-copy__body,
+.db-page-index .events-heading > p {font-size: var(--db-index-descricoes);}
+.db-page-index .eyebrow,
+.db-page-index .intro-section__kicker,
+.db-page-index .experience-section__label,
+.db-page-index .attraction-card__copy > span,
+.db-page-index .loop-indicator,
+.db-page-index .gallery-main__overlay p,
+.db-page-index .hero__scroll,
+.db-page-index .hero__side-note,
+.db-page-index .schedule-card__title {font-size: var(--db-index-textos-pequenos);}
+.db-page-index .attraction-card__copy p,
+.db-page-index .section-heading__aside,
+.db-page-index .event-row p,
+.db-page-index .food-list span {font-size: var(--db-index-textos-cards);}
+.db-page-index .footer-bottom {font-size: var(--db-index-texto-rodape);}
+
+/* 5) EVENTOS — usa as fontes locais da pasta Fonte */
+.db-page-eventos {font-family: var(--db-fonte-texto);}
+.db-page-eventos .font-display {font-family: var(--db-fonte-titulo);}
+.db-page-eventos h1.font-display {font-size: var(--db-eventos-titulo-capa);}
+.db-page-eventos h2.font-display {font-size: var(--db-eventos-titulo-secoes);}
+.db-page-eventos h3.font-display {font-size: var(--db-eventos-titulo-cards);}
+.db-page-eventos main p:not(.text-xs):not(.text-sm):not(.text-lg):not(.text-xl) {font-size: var(--db-eventos-texto);}
+
+/* 6) TIMES — títulos e efeitos do vinil permanecem no Time_estilo.css. */
+.db-page-times .album-info__description {font-size: var(--db-times-texto-descricao);}
+.db-page-times .navbar__title {font-size: var(--db-times-texto-menu-secundario);}
+
+/* 7) RESPONSIVIDADE — ajuste tamanhos diferentes por tela aqui. */
+@media (max-width: 1050px) {
+  :root { --db-index-titulo-capa: clamp(49px, 8.5vw, 85px); }
+}
+@media (max-width: 560px) {
+  :root {
+    --db-index-titulo-capa: clamp(43px, 11vw, 65px);
+    --db-index-titulo-secoes: clamp(37px, 10.6vw, 57px);
+    --db-index-titulo-final: clamp(39px, 10.5vw, 58px);
+    --db-index-textos-pequenos: 10px;
+    --db-eventos-titulo-capa: clamp(38px, 10vw, 48px);
+    --db-eventos-titulo-secoes: clamp(30px, 8vw, 36px);
+    --db-eventos-titulo-cards: 23px;
+  }
+}
+@media (max-width: 360px) {
+  :root { --db-index-titulo-capa: 42px; }
+}
+
+/* ESPAÇAMENTO DO TÍTULO PRINCIPAL */
+.db-page-index #hero-title {
+    line-height: 1.05;     /* Distância entre as linhas */
+    word-spacing: -18px;    /* Distância entre as palavras */
+    letter-spacing: 0px;   /* Distância entre as letras */
+}

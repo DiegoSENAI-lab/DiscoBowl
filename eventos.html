@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   Eventos | DiscoBowl Catanduva
+  </title>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&amp;family=Outfit:wght@400;600;700&amp;family=Righteous&amp;display=swap" rel="stylesheet"/>
+  <meta content="Anivers&aacute;rios, confraterniza&ccedil;&otilde;es, eventos corporativos e torneios amadores na DiscoBowl, em breve em Catanduva-SP." name="description"/>
+  <meta content="Eventos | DiscoBowl Catanduva" property="og:title"/>
+  <meta content="Sua comemora&ccedil;&atilde;o merece uma grande jogada. Planeje seu evento na DiscoBowl." property="og:description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="summary_large_image" name="twitter:card"/>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="anonymous" href="https://fonts.gstatic.com" rel="preconnect">
+  <!-- Estilos da página -->
+  <link href="estilos.css" rel="stylesheet"/>
+   <link rel="stylesheet" href="tipografia.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="libras.css">
+  <script src="libras.js" defer></script>
+</head>
+ <body class="db-page-eventos">
+  <!-- Barra principal: mesmo visual e menu móvel do Times_index -->
+    <!-- Menu principal compartilhado: estilos navbar.css, comportamento menu.js. -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html#inicio" aria-label="DiscoBowl — página inicial">
+        <img src="IMG/Icons Disco/logo site.png" width="180" height="60" alt="DiscoBowl">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="times_index.html">Competição</a>
+        <a href="revista.html">Revista</a>
+        <a href="eventos.html" aria-current="page">Eventos</a>
+        <a href="equipe.html">Sobre Nós</a>
+      </nav>
+      <a class="header-cta" href="index.html#reserva" rel="noopener noreferrer">Reserva</a>
+      <button type="button" class="menu-trigger" id="menuTrigger" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu para celular" inert>
+      <a href="index.html">Sobre <span aria-hidden="true">↘</span></a>
+      <a href="times_index.html">Competição <span aria-hidden="true">↘</span></a>
+      <a href="revista.html">Revista <span aria-hidden="true">↘</span></a>
+      <a href="eventos.html" aria-current="page">Eventos <span aria-hidden="true">↘</span></a>
+      <a href="equipe.html">Sobre Nós <span aria-hidden="true">↘</span></a>
+      <a class="mobile-menu__cta" href="index.html#reserva" rel="noopener noreferrer" style="font-size: 20px;">Reserva </a>
+    </nav>
+  </header>
+  <button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Fechar menu" hidden></button>
+  
+  <main lang="pt-BR">
+   <section class="scanlines relative flex min-h-[calc(100svh-60px)] items-center overflow-hidden">
+    <img alt="" class="absolute inset-0 h-full w-full object-cover" decoding="async" height="1088" src="IMG/banner-eventos.jpg" width="1920"/>
+    <div class="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-background/20">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent">
+    </div>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+     <span class="particle" style="left:8%;top:30%;animation-delay:0s">
+     </span>
+     <span class="particle" style="left:22%;top:70%;animation-delay:2s">
+     </span>
+     <span class="particle" style="left:40%;top:20%;animation-delay:4s">
+     </span>
+     <span class="particle" style="left:62%;top:80%;animation-delay:1s">
+     </span>
+     <span class="particle" style="left:78%;top:35%;animation-delay:3s">
+     </span>
+     <span class="particle" style="left:90%;top:65%;animation-delay:5s">
+     </span>
+     <span class="particle" style="left:52%;top:50%;animation-delay:6s">
+     </span>
+    </div>
+    <div aria-hidden="true" class="vinyl absolute -right-24 bottom-[-8rem] h-[26rem] w-[26rem] opacity-60 md:h-[34rem] md:w-[34rem]">
+    </div>
+    <div class="relative mx-auto w-full max-w-7xl px-5 py-20">
+     <p class="inline-block rounded-full border border-secondary/50 bg-background/50 px-4 py-1.5 text-xs font-semibold tracking-[0.25em] text-secondary">
+      DISCOBOWL &middot; CATANDUVA-SP
+     </p>
+     <h1 class="mt-6 max-w-3xl font-display text-5xl leading-[1.02] md:text-7xl">
+      Sua comemora&ccedil;&atilde;o merece uma
+      <span class="text-neon">
+       grande jogada.
+      </span>
+     </h1>
+     <p class="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
+      Da primeira bola ao &uacute;ltimo brinde, seu evento acontece aqui.
+     </p>
+     <a class="btn-pink mt-9 inline-block px-8 py-4 text-lg" href="#planejar">
+      Planeje seu evento
+     </a>
+    </div>
+   </section>
+   <section aria-labelledby="cat-h" class="relative mx-auto max-w-7xl px-5 py-24">
+    <p class="text-sm font-semibold tracking-[0.2em] text-primary">
+     RE&Uacute;NA SUA TURMA
+    </p>
+    <h2 class="mt-3 font-display text-4xl md:text-5xl" id="cat-h">
+     Todo mundo tem uma jogada.
+    </h2>
+    <p class="mt-4 max-w-2xl text-muted-foreground">
+     Seu evento n&atilde;o precisa seguir o mesmo roteiro de sempre. Aqui, a pista &eacute; s&oacute; o come&ccedil;o.
+    </p>
+    <div class="mt-12 grid gap-6 md:grid-cols-2">
+     <article class="group panel relative overflow-hidden">
+      <div class="relative aspect-[16/9] overflow-hidden">
+       <img alt="Bolo com velas acesas e bal&otilde;es em uma pista de boliche iluminada em neon" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" decoding="async" height="768" loading="lazy" src="IMG/evento-aniversario.jpg" width="1024"/>
+       <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent">
+       </div>
+       <span class="absolute left-5 top-4 font-heavy text-4xl text-foreground/80">
+        01
+       </span>
+      </div>
+      <div class="p-6">
+       <h3 class="font-display text-2xl">
+        Festas de anivers&aacute;rio
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        Um anivers&aacute;rio com pista, playlist e zero cara de mesmice.
+       </p>
+       <button aria-label="Quero planejar: Festas de anivers&aacute;rio" class="btn-pink mt-5 px-5 py-2.5 text-sm" type="button">
+        Quero esse formato
+       </button>
+      </div>
+     </article>
+     <article class="group panel relative overflow-hidden">
+      <div class="relative aspect-[16/9] overflow-hidden">
+       <img alt="Turma reunida na DiscoBowl" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" decoding="async" height="768" loading="lazy" src="IMG/evento-confraternizacao.jpg" width="1024"/>
+       <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent">
+       </div>
+       <span class="absolute left-5 top-4 font-heavy text-4xl text-foreground/80">
+        02
+       </span>
+      </div>
+      <div class="p-6">
+       <h3 class="font-display text-2xl">
+        Confraterniza&ccedil;&otilde;es
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        A turma reunida para competir, brindar e guardar boas hist&oacute;rias.
+       </p>
+       <button aria-label="Quero planejar: Confraterniza&ccedil;&otilde;es" class="btn-cyan mt-5 px-5 py-2.5 text-sm" type="button">
+        Quero esse formato
+       </button>
+      </div>
+     </article>
+     
+<!-- CARD 03 — EVENTOS CORPORATIVOS -->
+<article class="group panel relative overflow-hidden">
+    <div class="relative aspect-[16/9] overflow-hidden">
+
+        <img
+            src="IMG/Corporação.jpg"
+            alt="Eventos corporativos na DiscoBowl"
+            class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+        />
+
+        <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent"></div>
+
+        <span class="absolute left-5 top-4 font-heavy text-4xl text-foreground/80">
+            03
+        </span>
+    </div>
+
+    <div class="p-6">
+        <h3 class="font-display text-2xl">
+            Eventos corporativos
+        </h3>
+
+        <p class="mt-2 text-muted-foreground">
+            Um formato leve e memorável para aproximar o seu time.
+        </p>
+
+        <button
+            aria-label="Quero planejar: Eventos corporativos"
+            class="btn-pink mt-5 px-5 py-2.5 text-sm"
+            type="button">
+            Quero esse formato
+        </button>
+    </div>
+</article>
+
+     <article class="group panel relative overflow-hidden">
+      <div class="relative aspect-[16/9] overflow-hidden">
+       <img alt="Bola de boliche derrubando pinos em um strike, com trof&eacute;u desfocado" class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" decoding="async" height="768" loading="lazy" src="IMG/evento-torneio.jpg" width="1024"/>
+       <div class="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent">
+       </div>
+       <span class="absolute left-5 top-4 font-heavy text-4xl text-foreground/80">
+        04
+       </span>
+      </div>
+      <div class="p-6">
+       <h3 class="font-display text-2xl">
+        Torneios amadores
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        Tabela, rivalidade saud&aacute;vel e a ta&ccedil;a esperando pelo pr&oacute;ximo campe&atilde;o.
+       </p>
+       <button aria-label="Quero planejar: Torneios amadores" class="btn-cyan mt-5 px-5 py-2.5 text-sm" type="button">
+        Quero esse formato
+       </button>
+      </div>
+     </article>
+    </div>
+   </section>
+   <section aria-labelledby="como-h" class="neon-grid border-y border-border">
+    <div class="mx-auto max-w-7xl px-5 py-24">
+     <h2 class="font-display text-4xl md:text-5xl" id="como-h">
+      Como funciona
+     </h2>
+     <ol class="mt-12 grid gap-6 md:grid-cols-3">
+      <li class="panel p-7">
+       <span class="grid h-12 w-12 place-items-center rounded-full bg-[image:var(--gradient-pink)] font-heavy text-xl shadow-[var(--glow-pink)]">
+        1
+       </span>
+       <h3 class="mt-5 font-display text-2xl">
+        Escolha a ocasi&atilde;o
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        Anivers&aacute;rio, confraterniza&ccedil;&atilde;o, corporativo ou torneio &mdash; comece pelo formato.
+       </p>
+      </li>
+      <li class="panel p-7">
+       <span class="grid h-12 w-12 place-items-center rounded-full bg-[image:var(--gradient-pink)] font-heavy text-xl shadow-[var(--glow-pink)]">
+        2
+       </span>
+       <h3 class="mt-5 font-display text-2xl">
+        Conte o que imagina
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        Preencha o formul&aacute;rio com a ideia, o tamanho da turma e a data desejada.
+       </p>
+      </li>
+      <li class="panel p-7">
+       <span class="grid h-12 w-12 place-items-center rounded-full bg-[image:var(--gradient-pink)] font-heavy text-xl shadow-[var(--glow-pink)]">
+        3
+       </span>
+       <h3 class="mt-5 font-display text-2xl">
+        Planejamos juntos
+       </h3>
+       <p class="mt-2 text-muted-foreground">
+        A equipe recebe sua solicita&ccedil;&atilde;o por e-mail e entra em contato para verificar a disponibilidade e ajustar cada detalhe.
+       </p>
+      </li>
+     </ol>
+    </div>
+   </section>
+   <section aria-labelledby="prog-h" class="mx-auto max-w-7xl px-5 py-24">
+    <h2 class="font-display text-4xl md:text-5xl" id="prog-h">
+     Programa&ccedil;&atilde;o
+    </h2>
+    <div class="panel relative mt-10 flex flex-col items-center overflow-hidden px-6 py-16 text-center">
+     <div aria-hidden="true" class="vinyl h-28 w-28">
+     </div>
+     <h3 class="mt-8 font-display text-3xl text-secondary">
+      Programa&ccedil;&atilde;o em breve
+     </h3>
+     <p class="mt-3 max-w-lg text-muted-foreground">
+      A DiscoBowl est&aacute; chegando a Catanduva e as datas ainda n&atilde;o foram divulgadas. Assim que a agenda for confirmada, ela aparece aqui.
+     </p>
+    </div>
+   </section>
+   <section aria-labelledby="form-h" class="relative scroll-mt-20 overflow-hidden" id="planejar">
+    <div aria-hidden="true" class="absolute left-1/2 top-0 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-violet/25 blur-3xl">
+    </div>
+    <div class="relative mx-auto max-w-4xl px-5 py-24">
+     <h2 class="font-display text-4xl md:text-5xl" id="form-h">
+      Planeje seu evento
+     </h2>
+     <p class="mt-4 text-muted-foreground">
+      Preencha os dados abaixo. Sua solicita&ccedil;&atilde;o ser&aacute; enviada por e-mail para a equipe DiscoBowl, que entrar&aacute; em contato para confirmar a disponibilidade.
+     </p>
+     <div class="mt-10">
+      <!-- Solicitações de eventos enviadas para a caixa de entrada da DiscoBowl via FormSubmit. -->
+      <form class="panel grid gap-5 p-6 md:grid-cols-2 md:p-8" action="https://formsubmit.co/discobowlcatanduva@gmail.com" method="POST">
+       <input type="hidden" name="_subject" value="Nova solicitação de evento - DiscoBowl"/>
+       <input type="hidden" name="_template" value="table"/>
+       <!-- Campo-isca antispam: deve permanecer vazio e invisível. -->
+       <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+        <label>Deixe este campo em branco <input name="_honey" type="text" tabindex="-1" autocomplete="off"/></label>
+       </div>
+       <label class="block text-sm font-semibold">
+        Nome *
+        <input aria-invalid="false" autocomplete="name" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-nome" maxlength="100" name="nome" required="" value=""/>
+       </label>
+       <label class="block text-sm font-semibold">
+        E-mail *
+        <input aria-invalid="false" autocomplete="email" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-email" maxlength="255" name="email" required="" type="email" value=""/>
+       </label>
+       <label class="block text-sm font-semibold">
+        Tipo de evento *
+        <select aria-invalid="false" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-tipo" name="tipo" required="">
+         <option selected="" value="">
+          Selecione&hellip;
+         </option>
+         <option>
+          Festas de anivers&aacute;rio
+         </option>
+         <option>
+          Confraterniza&ccedil;&otilde;es
+         </option>
+         <option>
+          Eventos corporativos
+         </option>
+         <option>
+          Torneios amadores
+         </option>
+        </select>
+       </label>
+       <label class="block text-sm font-semibold">
+        Data desejada
+        <span class="font-normal text-muted-foreground">
+         (opcional)
+        </span>
+        <input aria-invalid="false" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-data" name="data" type="date" value=""/>
+       </label>
+       <label class="block text-sm font-semibold md:col-span-2">
+        Quantidade estimada de pessoas *
+        <input aria-invalid="false" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-pessoas" inputmode="numeric" max="1000" min="1" name="pessoas" required="" type="number" value=""/>
+       </label>
+       <label class="block text-sm font-semibold md:col-span-2">
+        Mensagem
+        <textarea aria-invalid="false" class="mt-1.5 w-full rounded-xl border border-input bg-background/70 px-4 py-3 text-foreground placeholder:text-muted-foreground/70 focus:border-secondary" id="evento-mensagem" maxlength="1000" name="mensagem" placeholder="Conte o clima que voc&ecirc; imagina, hor&aacute;rios preferidos, ideias&hellip;" rows="4"></textarea>
+       </label>
+       <label class="flex items-start gap-3 text-sm text-muted-foreground md:col-span-2">
+        <input aria-invalid="false" class="mt-1 h-4 w-4 shrink-0 accent-pink-500" id="evento-consentimento" name="consentimento" type="checkbox" value="sim" required=""/>
+        <span>Autorizo o envio destes dados &agrave; DiscoBowl para contato sobre meu evento. O envio &eacute; realizado por um servi&ccedil;o externo de formul&aacute;rios.</span>
+       </label>
+       <div class="flex flex-col gap-3 md:col-span-2 md:flex-row md:items-center">
+        <button class="btn-pink px-7 py-3.5 disabled:cursor-not-allowed disabled:opacity-60" type="submit">
+         Enviar solicita&ccedil;&atilde;o
+        </button>
+        <p class="text-sm text-muted-foreground">
+         O envio n&atilde;o garante a reserva. A confirma&ccedil;&atilde;o depende da equipe e da disponibilidade.
+        </p>
+       </div>
+       <div aria-live="polite" class="md:col-span-2" role="status">
+       </div>
+      </form>
+     </div>
+    </div>
+   </section>
+   <section aria-labelledby="faq-h" class="mx-auto max-w-4xl px-5 pb-24">
+    <h2 class="font-display text-4xl md:text-5xl" id="faq-h">
+     Perguntas frequentes
+    </h2>
+    <div class="mt-10 space-y-3">
+     <details class="panel group p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+       Quantas pessoas cabem em um evento?
+       <span aria-hidden="true" class="text-primary transition-transform group-open:rotate-45">
+        +
+       </span>
+      </summary>
+      <p class="mt-3 text-muted-foreground">
+       A capacidade ainda est&aacute; a confirmar com a equipe. Informe sua estimativa no formul&aacute;rio para que ela seja considerada no planejamento.
+      </p>
+     </details>
+     <details class="panel group p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+       Quando sai a programa&ccedil;&atilde;o?
+       <span aria-hidden="true" class="text-primary transition-transform group-open:rotate-45">
+        +
+       </span>
+      </summary>
+      <p class="mt-3 text-muted-foreground">
+       As datas ainda n&atilde;o foram divulgadas. A DiscoBowl chega em breve a Catanduva e a programa&ccedil;&atilde;o ser&aacute; anunciada pelos canais oficiais.
+      </p>
+     </details>
+     <details class="panel group p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+       Quanto custa um evento?
+       <span aria-hidden="true" class="text-primary transition-transform group-open:rotate-45">
+        +
+       </span>
+      </summary>
+      <p class="mt-3 text-muted-foreground">
+       Valores e pacotes ainda n&atilde;o foram divulgados e ser&atilde;o a confirmar com a equipe, de acordo com o formato do seu evento.
+      </p>
+     </details>
+     <details class="panel group p-5">
+      <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+       Meu pedido j&aacute; fica reservado?
+       <span aria-hidden="true" class="text-primary transition-transform group-open:rotate-45">
+        +
+       </span>
+      </summary>
+      <p class="mt-3 text-muted-foreground">
+       N&atilde;o. O formul&aacute;rio envia uma solicita&ccedil;&atilde;o por e-mail. A reserva s&oacute; &eacute; confirmada ap&oacute;s retorno da equipe e verifica&ccedil;&atilde;o de disponibilidade.
+      </p>
+     </details>
+    </div>
+   </section>
+  </main>
+  <footer class="border-t border-border bg-background">
+   <div class="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-10 md:flex-row md:items-center md:justify-between">
+    <div>
+     <div class="flex items-center gap-2 font-display text-lg">
+      <img alt="DiscoBowl" class="h-10 w-auto" height="539" src="IMG/Icons Disco/logo site.png" width="1676"/>
+     </div>
+     <p class="mt-2 text-sm text-muted-foreground">
+      Boliche, arcade, bar e eventos &middot; Em breve em Catanduva-SP.
+     </p>
+    </div>
+    <div class="flex flex-wrap gap-4 text-sm text-muted-foreground">
+     <a class="hover:text-foreground" href="index.html">
+      In&iacute;cio
+     </a>
+     <a aria-current="page" class="hover:text-foreground active" href="eventos.html">
+      Eventos
+     </a>
+     <a aria-current="page" class="hover:text-foreground active" href="eventos.html#planejar">
+      Planejar evento
+     </a>
+    </div>
+    <p class="text-xs text-muted-foreground">
+     &copy; 2026 DiscoBowl
+    </p>
+   </div>
+  </footer>
+  <!-- Comportamentos da página -->
+  <script defer="" src="eventos.js">
+  </script>
+  <script defer="" src="menu.js">
+  </script>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+ </body>
+</html>

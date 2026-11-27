@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="revista_css.css">
+    <meta name="description" content="Revista digital DiscoBowl: flipbook editorial neon com 20 páginas.">
+    <title>DiscoBowl — Revista Digital</title>
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Estilos da navegação carregados após a revista -->
+  <link rel="stylesheet" href="tipografia.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="libras.css">
+  <script src="libras.js" defer></script>
+</head>
+<body class="db-page-revista">
+  <!-- Barra principal: mesmo visual e menu móvel do Times_index -->
+    <!-- Menu principal compartilhado: estilos navbar.css, comportamento menu.js. -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html#inicio" aria-label="DiscoBowl — página inicial">
+        <img src="IMG/Icons Disco/logo site.png" width="180" height="60" alt="DiscoBowl">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#sobre">Sobre</a>
+        <a href="times_index.html">Competição</a>
+        <a href="revista.html" aria-current="page">Revista</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="equipe.html">Sobre Nós</a>
+      </nav>
+      <a class="header-cta" href="index.html#reserva" rel="noopener noreferrer">Reserva</a>
+      <button type="button" class="menu-trigger" id="menuTrigger" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu para celular" inert>
+      <a href="index.html#sobre">Sobre <span aria-hidden="true">↘</span></a>
+      <a href="times_index.html">Competição <span aria-hidden="true">↘</span></a>
+      <a href="revista.html" aria-current="page">Revista <span aria-hidden="true">↘</span></a>
+      <a href="eventos.html">Eventos <span aria-hidden="true">↘</span></a>
+      <a href="equipe.html">Sobre Nós <span aria-hidden="true">↘</span></a>
+      <a class="mobile-menu__cta" href="index.html#reserva" rel="noopener noreferrer" style="font-size: 20px;">Reserva </a>
+    </nav>
+  </header>
+  <button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Fechar menu" hidden></button>
+  <!-- Fundo clicável para fechar o menu no celular -->
+  
+ 
+
+    <main>
+        <!-- Apresentação -->
+        <section class="hero">
+            <small>— Flipbook editorial</small>
+            <h1>Revista<span><br>Discobowl</span><br></h1>
+            <p></p>
+        </section>
+
+        <!-- Visualizador -->
+        <section class="stage" id="stage">
+            <div class="bookwrap" id="wrap">
+                <div class="book" id="book">
+                    <div class="glow"></div>
+                </div>
+            </div>
+
+            <!-- Controles -->
+            <div class="ctrl">
+                <button id="first">« Início</button>
+                <button id="prev">‹ Anterior</button>
+                <div class="counter" id="count">01 <em>/ 20</em></div>
+                <button id="next">Próxima ›</button>
+                <button id="last">Fim »</button>
+                <button id="zoom">Zoom</button>
+                <button id="fs">Tela cheia</button>
+            </div>
+
+            <div class="hint">← → teclado · deslize · Z zoom · F tela cheia</div>
+        </section>
+
+        <!-- Prévia das páginas -->
+        <nav class="thumbs" id="thumbs" aria-label="Miniaturas das páginas"></nav>
+    </main>
+
+    <footer>
+        <span>© DiscoBowl 2026</span>
+    </footer>
+
+    <script src="revista.js"></script>
+    <script src="menu.js"></script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+</body>
+</html>

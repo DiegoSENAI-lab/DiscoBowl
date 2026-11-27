@@ -1,0 +1,67 @@
+/* VLibras: tema DiscoBowl apenas no botão e no nosso aviso de inicialização. */
+:root {
+  --vlibras-btn-outline: 2px solid #ff43bd;
+  --vlibras-btn-focus-visible-outline: 3px solid #7aeaff;
+  --vlibras-btn-focus-visible-shadow: 0 0 0 4px #05020a, 0 0 18px 6px rgba(122, 234, 255, .65);
+  --vlibras-btn-hover-filter: brightness(1.15) drop-shadow(0 0 9px rgba(255, 67, 189, .85));
+}
+
+#db-vlibras-loading[hidden] { display: none !important; }
+#db-vlibras-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #fff;
+  background: rgba(5, 2, 10, .84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none; /* Acesso ao site permanece funcional. */
+  font-family: 'Nexa', system-ui, sans-serif;
+}
+#db-vlibras-loading .db-vlibras-loading__card {
+  width: min(100%, 370px);
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid rgba(255, 67, 189, .75);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #160923, #05020a 80%);
+  box-shadow: 0 0 34px rgba(255, 67, 189, .24), inset 0 0 25px rgba(122, 234, 255, .08);
+}
+#db-vlibras-loading .db-vlibras-loading__spinner {
+  display: block;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 20px;
+  border: 4px solid rgba(122, 234, 255, .16);
+  border-top-color: #ff43bd;
+  border-right-color: #7aeaff;
+  border-radius: 50%;
+  animation: db-vlibras-spin 1s linear infinite;
+  box-shadow: 0 0 19px rgba(122, 234, 255, .22);
+}
+#db-vlibras-loading .db-vlibras-loading__brand {
+  display: block;
+  color: #ff43bd;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-shadow: 0 0 16px rgba(255, 67, 189, .6);
+}
+#db-vlibras-loading .db-vlibras-loading__title {
+  margin: 12px 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+#db-vlibras-loading .db-vlibras-loading__subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d5c9e4;
+}
+@keyframes db-vlibras-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  #db-vlibras-loading .db-vlibras-loading__spinner { animation: none; }
+}

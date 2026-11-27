@@ -1,0 +1,1757 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05020a" />
+  <meta name="description" content="DiscoBowl: boliche, arcade, bar e eventos em Catanduva. Uma nova experiência neon retrô para reunir a galera." />
+  <meta name="keywords" content="boliche em Catanduva, eventos em Catanduva, boliche neon, aniversário em Catanduva, arcade Catanduva" />
+  <meta property="og:title" content="DiscoBowl — A noite ganhou pista" />
+  <meta property="og:description" content="Boliche, bar e nostalgia em uma experiência que não cabe em uma só jogada. Em breve em Catanduva." />
+  <meta property="og:image" content="/manus-storage/hero-bowling_425bf73a.jpg" />
+  <meta property="og:type" content="website" />
+  <title>DiscoBowl | Boliche, bar e diversão em Catanduva</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@300;400;600&family=Bowlby+One+SC&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="libras.css">
+
+  <script src="libras.js" defer></script>
+
+  <!-- Importmap para Three.js -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/examples/jsm/loaders/GLTFLoader.js": "https://unpkg.com/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"
+    }
+  }
+  </script>
+
+  <!-- Dados Estruturados Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "EntertainmentBusiness",
+    "name": "DiscoBowl",
+    "description": "Boliche, arcade, bar e espaço para eventos em Catanduva.",
+    "image": "/manus-storage/hero-bowling_425bf73a.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. do Parque, 1200",
+      "addressLocality": "Catanduva",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "telephone": "+55 17 99999-9999",
+    "openingHours": [
+      "Tu-Th 17:00-23:00",
+      "Fr 17:00-00:00",
+      "Sa 14:00-00:00",
+      "Su 14:00-22:00"
+    ]
+  }
+  </script>
+
+  <style>
+  /* 1. Declaração das fontes baixadas */
+  
+  
+  /* 1. Variáveis e Reset */
+  :root{
+    --bg:#05020a;
+    --ink:#ffffff;
+    --ink-soft:#e2e8f0;
+    --cream:transparent;
+    --pink:#ff007f;
+    --pink-deep:#ff007f;
+    --cyan:#00f0ff;
+    --yellow:#00f0ff;
+    --violet:#9d00ff;
+    --ease:cubic-bezier(.23, 1, .32, 1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;background:var(--bg);scrollbar-width:none;-ms-overflow-style:none;}
+  ::-webkit-scrollbar{display:none;}
+  body{margin:0;background:var(--bg);color:var(--ink-soft);font-family:'Nexa', system-ui, sans-serif;font-weight:300;overflow-x:hidden;}
+  a{color:inherit;text-decoration:none;}
+  button{font:inherit;cursor:pointer;}
+  .container{width:min(100% - 40px, 1240px);margin:auto;}
+  /* 2. Camadas do Fundo (WebGL / Grid) */
+  .site-shell{overflow:clip;background:transparent;position:relative;z-index:2;}
+  #webgl{position:fixed;top:0;left:0;width:100%;height:100vh;z-index:0;pointer-events:none;}
+  .grid-lines{position:fixed;inset:0;z-index:1;pointer-events:none;}
+  .v-line{
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:1px;
+    background:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.09) 20%, rgba(255,255,255,.09) 80%, rgba(255,255,255,0) 100%);
+  }
+  .grid-dot{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:var(--cyan);
+    opacity:.55;
+    box-shadow:0 0 8px var(--cyan);
+  }
+  .grid-dot.top{top:80px;}
+  .grid-dot.bottom{bottom:40px;background:var(--pink);box-shadow:0 0 8px var(--pink);}
+  .h-line{position:absolute;left:0;right:0;top:80px;height:1px;background:rgba(255,255,255,.10);}
+  /* 3. Tipografia Geral e Botões */
+  .eyebrow{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin:0 0 18px;
+    color:var(--cyan);
+    font:700 10px/1.3 "Nexa", monospace;
+    letter-spacing:.13em;
+    text-transform:uppercase;
+  }
+  .eyebrow.light{color:var(--cyan);}
+  .eyebrow__dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;}
+  h1, h2, h3{margin:0;font-family:'Milany', cursive;font-weight:400;letter-spacing:.02em;color:#fff;text-shadow:0 0 16px rgba(255,0,127,.3);}
+  h1 em, h2 em{color:var(--pink);font-family:'Milany', cursive;font-style:normal;text-shadow:0 0 20px rgba(255,0,127,.8);}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+    width:max-content;
+    min-height:48px;
+    padding:14px 28px;
+    border:0;
+    border-radius:999px;
+    color:#fff;
+    font-family:'Nexa', cursive;
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    transition:transform .3s, box-shadow .3s, background .3s;
+  }
+  .btn:hover{transform:translateY(-3px) scale(1.02);}
+  .btn:active{transform:scale(.97);}
+  .btn--pink{background:linear-gradient(135deg, var(--pink), var(--violet));color:#fff;box-shadow:0 0 24px rgba(255,0,127,.4);}
+  .btn--pink:hover{box-shadow:0 0 35px rgba(255,0,127,.8), 0 0 15px rgba(0,240,255,.5);}
+  .btn--yellow{background:linear-gradient(135deg, var(--cyan), var(--violet));color:#fff;box-shadow:0 0 24px rgba(0,240,255,.4);}
+  .round-link{
+    width:102px;
+    height:102px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    background:linear-gradient(135deg, var(--pink), var(--violet));
+    color:#fff;
+    border-radius:50%;
+    text-align:center;
+    font-size:11px;
+    font-weight:800;
+    line-height:1.2;
+    transition:.3s var(--ease);
+    box-shadow:0 0 20px rgba(255,0,127,.4);
+  }
+  .round-link:hover{background:var(--cyan);color:var(--bg);transform:rotate(10deg) scale(1.05);box-shadow:0 0 25px rgba(0,240,255,.8);}
+  /* 4. Cabeçalho / Navegação */
+  .site-header{
+    position:fixed;
+    z-index:30;
+    top:0;
+    left:0;
+    width:100%;
+    color:#fff;
+    transition:.24s var(--ease);
+    background:rgba(5,2,10,0.6);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .site-header.scrolled{background:rgba(5,2,10,0.9);border-bottom:1px solid rgba(255,0,127,0.3);backdrop-filter:blur(16px);}
+  .site-header__inner{width:min(100% - 40px, 1310px);height:78px;display:flex;align-items:center;margin:auto;justify-content:space-between;}
+  .logo{display:inline-flex;align-items:center;gap:8px;min-width:max-content;}
+  .logo__orb{
+    width:27px;
+    height:27px;
+    display:grid;
+    place-items:center;
+    border:2px solid var(--pink);
+    border-radius:50%;
+    position:relative;
+    transform:rotate(-18deg);
+    box-shadow:0 0 12px var(--pink);
+  }
+  .logo__orb:before, .logo__orb:after{content:"";position:absolute;width:7px;height:7px;border:1.5px solid var(--cyan);border-radius:50%;}
+  .logo__orb:before{left:-5px;top:-5px;}
+  .logo__orb:after{right:-5px;bottom:-5px;}
+  .logo__orb span{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 8px var(--cyan);}
+  .logo__text{font:1.35rem 'Righteous', cursive;letter-spacing:.08em;color:#fff;text-shadow:0 0 14px rgba(255,0,127,.6);}
+  .logo__text span{color:var(--pink);}
+  .main-nav{
+    display:flex;
+    align-items:center;
+    gap:clamp(14px, 2vw, 30px);
+    margin-left:auto;
+    margin-right:clamp(18px, 3.6vw, 54px);
+    font-size:11px;
+    font-weight:700;
+  }
+  .main-nav a{opacity:.75;transition:.3s;letter-spacing:.15em;text-transform:uppercase;}
+  .main-nav a:hover{color:var(--cyan);opacity:1;text-shadow:0 0 12px rgba(0,240,255,.7);}
+  .header-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    padding:10px 20px;
+    border:1px solid var(--pink);
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+    transition:.3s;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+  }
+  .header-cta:hover{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 0 26px rgba(255,0,127,.65);}
+  /* Menu hambúrguer: comportamento e aparência da página de vinis (Time). */
+  .menu-trigger{
+    display:none;
+    flex:none;
+    border:0;
+    background:transparent;
+    color:#fff;
+    padding:8px 12px;
+    font-size:28px;
+    line-height:1;
+    min-width:48px;
+    min-height:46px;
+    transition:color .2s ease, transform .2s ease;
+  }
+  .menu-trigger:hover,
+    .menu-trigger[aria-expanded="true"]{color:#7aeaff;text-shadow:0 0 16px #7aeaff88;}
+  .mobile-menu{display:none;}
+  .menu-backdrop[hidden]{display:none;}
+  .menu-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:28;
+    display:block;
+    width:100%;
+    height:100%;
+    border:0;
+    background:rgba(3, 2, 7, .62);
+    backdrop-filter:blur(3px);
+  }
+  /* 5. Hero Section */
+  .hero{min-height:765px;height:max(100vh, 720px);color:#fff;position:relative;display:flex;align-items:center;isolation:isolate;}
+  .hero__media, .hero__overlay, .hero__grid{position:absolute;inset:0;}
+  .hero__overlay{z-index:-2;background:radial-gradient(circle at center, transparent 0%, var(--bg) 90%);}
+  .hero__grid{
+    z-index:-1;
+    background-image:linear-gradient(rgba(0,240,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(0,240,255,0.1) 1px, transparent 1px);
+    background-size:80px 80px;
+    opacity:.25;
+  }
+  .hero__content{padding-top:80px;}
+  .hero h1{
+    max-width:800px;
+    margin-bottom:22px;
+    font-size:clamp(58px, 9.7vw, 130px);
+    line-height:.88;
+    color:#fff;
+    text-shadow:0 0 30px rgba(255,0,127,.5);
+  }
+  .hero h1 em{font-size:1.05em;text-shadow:0 0 35px #ff007f;}
+  .hero__copy{max-width:345px;margin-bottom:33px;color:var(--ink-soft);font-size:15px;line-height:1.55;opacity:.85;}
+  .hero__actions{display:flex;align-items:center;gap:22px;}
+  .hero__text-link{
+    display:inline-flex;
+    gap:7px;
+    align-items:center;
+    color:#fff;
+    border-bottom:1px solid var(--cyan);
+    padding-bottom:3px;
+    font-size: 18px;
+    font-weight:700;
+  }
+  .hero__side-note{
+    position:absolute;
+    right:34px;
+    bottom:42px;
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    font:9px "Milany", monospace;
+    letter-spacing:.12em;
+    color:rgba(255,255,255,.5);
+  }
+  .hero__side-note span{color:var(--pink);}
+  .hero__scroll{
+    position:absolute;
+    left:50%;
+    bottom:28px;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font:15px "Milany", monospace;
+    text-transform:uppercase;
+    letter-spacing:.11em;
+    color:rgba(226,232,240,.6);
+  }
+  .hero__scroll svg{color:var(--cyan);animation:bounce 1.2s infinite alternate;}
+  .hero__disc{
+    position:absolute;
+    right:11%;
+    top:15%;
+    width:105px;
+    height:105px;
+    border:1px solid rgba(0,240,255,.5);
+    border-radius:50%;
+    box-shadow:0 0 40px rgba(0,240,255,.2), inset 0 0 30px rgba(255,0,127,.2);
+    animation:spin 20s linear infinite;
+  }
+  .hero__disc:after{
+    content:"";
+    position:absolute;
+    width:1px;
+    height:78px;
+    background:linear-gradient(transparent, var(--pink), transparent);
+    left:50%;
+    top:50%;
+    transform:translate(-50%, -50%) rotate(33deg);
+  }
+  .hero__disc:before{content:"";position:absolute;inset:12px;border:1px dashed rgba(255,0,127,.7);border-radius:50%;}
+  .hero__disc span{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width:18px;
+    height:18px;
+    transform:translate(-50%, -50%);
+    background:var(--cyan);
+    border-radius:50%;
+    box-shadow:0 0 13px var(--cyan);
+  }
+  /* 6. Seção Intro / Sobre (Integrada perfeitamente ao fundo) */
+  .intro-section{padding:155px 0 90px;position:relative;background:transparent;}
+  .intro-section__kicker{
+    position:absolute;
+    top:162px;
+    left:max(20px, calc((100vw - 1240px) / 2));
+    display:flex;
+    gap:9px;
+    font:10px "Milany", monospace;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--cyan);
+  }
+  .intro-section__kicker span{color:var(--pink);}
+  .intro-section__content{width:min(100%, 920px);margin-left:auto;}
+  .intro-section h2, .section-heading h2, .experience-copy h2, .food-copy h2, .events-heading h2, .visit-section h2, .closing-banner h2{
+    font-size:clamp(45px, 6.1vw, 85px);
+    line-height:.95;
+  }
+  .intro-section__body{display:grid;grid-template-columns:minmax(0, 1fr) 120px;gap:40px;width:min(100%, 520px);margin:44px 0 0 auto;}
+  .intro-section__body p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.75;opacity:.9;}
+  .intro-stats{display:grid;grid-template-columns:repeat(3, 1fr);margin-top:115px;border-top:1px solid rgba(255,255,255,0.12);}
+  .intro-stats > div{display:flex;align-items:flex-end;gap:15px;padding:22px 18px 0;border-right:1px solid rgba(255,255,255,0.12);}
+  .intro-stats > div:first-child{padding-left:0;}
+  .intro-stats > div:last-child{border:0;}
+  .intro-stats strong{
+    font:clamp(35px, 5vw, 65px) 'Milany', cursive;
+    line-height:.8;
+    letter-spacing:-.02em;
+    color:var(--pink);
+    text-shadow:0 0 15px rgba(255,0,127,.5);
+  }
+  .intro-stats span{font-size:11px;line-height:1.25;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,0.7);}
+  /* 7. Seção Atrações (Mantida com destaque suave de caixas em cada card) */
+  .attractions-section{background:transparent;color:#fff;padding:130px 0 150px;position:relative;}
+  .section-heading{position:relative;z-index:1;display:flex;justify-content:space-between;gap:50px;align-items:flex-end;margin-bottom:55px;}
+  .section-heading h2{color:#fff;}
+  .section-heading__aside{width:228px;margin:0 0 8px;color:rgba(255,255,255,0.7);font-size:8px;line-height:1.55;}
+  .attractions-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.45fr .78fr .78fr;gap:16px;min-height:535px;}
+  .attraction-card{
+    min-height:430px;
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    background:rgba(13, 6, 26, 0.6);
+    border:1px solid rgba(0,240,255,0.25);
+    border-radius:8px;
+  }
+  .attraction-card img{
+    width:100%;
+    height:100%;
+    position:absolute;
+    inset:0;
+    object-fit:cover;
+    z-index:-2;
+    transition:.5s var(--ease);
+    filter:saturate(1.2) contrast(1.05);
+  }
+  .attraction-card:hover img{transform:scale(1.045);}
+  .attraction-card__shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg, #05020aec 2%, #05020a17 58%, #05020a40);}
+  .attraction-card__number{position:absolute;top:19px;left:20px;color:var(--ink);font:10px "Milany", monospace;}
+  .media-toggle{
+    position:absolute;
+    top:16px;
+    right:16px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    color:#fff;
+    padding:9px 10px;
+    background:rgba(5,2,10,0.8);
+    border:1px solid var(--cyan);
+    border-radius:999px;
+    backdrop-filter:blur(7px);
+    font:8px "Nexa", monospace;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+  }
+  .media-toggle.active, .media-toggle:hover{background:var(--pink);border-color:var(--pink);box-shadow:0 0 15px var(--pink);}
+  .attraction-card__copy{position:absolute;left:22px;right:22px;bottom:24px;}
+  .attraction-card__copy > span{color:var(--cyan);font:8px "Milany", monospace;text-transform:uppercase;letter-spacing:.1em;}
+  .attraction-card__copy h3{margin:9px 0;font-size:clamp(22px, 2.3vw, 34px);line-height:.95;}
+  .attraction-card__copy p{max-width:330px;margin:0;color:rgba(255,255,255,0.75);font-size:12px;line-height:1.45;}
+  .loop-indicator{
+    position:absolute;
+    left:20px;
+    top:52px;
+    display:flex;
+    gap:7px;
+    align-items:center;
+    color:var(--cyan);
+    font:8px "Milany", monospace;
+    text-transform:uppercase;
+  }
+  .loop-indicator i{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink);animation:pulse 1s infinite;}
+  /* 8. Seção Experiência & Galeria (Fluida sem caixa) */
+  .experience-section{padding:150px 0;background:transparent;}
+  .experience-section__top{display:flex;justify-content:space-between;align-items:start;}
+  .experience-section__label{color:var(--cyan);font:10px "Nexa", monospace;letter-spacing:.1em;text-transform:uppercase;}
+  .experience-grid{display:grid;grid-template-columns:.9fr 1.18fr;gap:clamp(35px, 8vw, 130px);align-items:center;margin-top:30px;}
+  .experience-copy > p{max-width:360px;margin:30px 0 45px;color:rgba(255,255,255,0.8);font-size:15px;line-height:1.6;}
+  .gallery-controls{display:flex;gap:8px;}
+  .gallery-controls button{
+    width:45px;
+    height:32px;
+    color:rgba(255,255,255,0.5);
+    background:transparent;
+    border:0;
+    border-bottom:1px solid rgba(255,255,255,0.2);
+    font:10px "Milany", monospace;
+  }
+  .gallery-controls button.active, .gallery-controls button:hover{color:var(--pink);border-color:var(--pink);}
+  .experience-gallery{height:500px;position:relative;}
+  .gallery-main{
+    width:min(77%, 880px);
+    height:100%;
+    overflow:hidden;
+    position:relative;
+    z-index:2;
+    box-shadow:0 0 25px rgba(0,240,255,0.3);
+    border:1px solid rgba(0,240,255,0.3);
+  }
+  .gallery-main img{width:100%;height:100%;object-fit:cover;animation:galleryin .42s var(--ease);}
+  .gallery-main__overlay{
+    position:absolute;
+    inset:auto 0 0;
+    padding:23px 22px;
+    color:white;
+    background:linear-gradient(transparent, rgba(5,2,10,0.95));
+  }
+  .gallery-main__overlay p{color:var(--cyan);margin-bottom:6px;font: 8px "Nexa", monospace;text-transform:uppercase;letter-spacing:.12em;}
+  .gallery-main__overlay span{font:20px/1.1 'Nexa', cursive;}
+  .gallery-stack{position:absolute;inset:0;}
+  .gallery-stack img{position:absolute;object-fit:cover;filter:saturate(.74);border:1px solid rgba(255,0,127,0.3);}
+  .gallery-stack img:first-child{width:35%;height:45%;right:0;top:4%;}
+  .gallery-stack img:last-child{width:42%;height:46%;right:11%;bottom:0;}
+  /* 9. Seção Cardápio / Bar (Sem o fundo em bloco pesado) */
+  .food-section{padding:125px 0;position:relative;background:transparent;}
+  .food-section__grid{position:relative;z-index:1;display:grid;grid-template-columns:.89fr 1fr;gap:clamp(40px, 10vw, 145px);align-items:center;}
+  .food-image-wrap{width:min(100%, 400px);height:575px;position:relative;margin-left:6%;border:1px solid rgba(0,240,255,0.3);}
+  .food-image-wrap:before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    width:88%;
+    height:90%;
+    top:6%;
+    right:-25px;
+    background:var(--pink);
+    transform:rotate(6deg);
+    box-shadow:0 0 30px rgba(255,0,127,0.5);
+  }
+  .food-image-wrap img{width:100%;height:100%;object-fit:cover;}
+  .food-sticker{
+    position:absolute;
+    left:-42px;
+    bottom:41px;
+    width:108px;
+    height:108px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    text-align:center;
+    background:var(--cyan);
+    color:var(--bg);
+    font:14px/1 'Nexa', cursive;
+    letter-spacing:-.02em;
+    transform:rotate(-12deg);
+    box-shadow:0 0 20px var(--cyan);
+  }
+  .food-copy__body{max-width:430px;margin:31px 0;color:rgba(255,255,255,0.8);font-size:15px;line-height:1.65;}
+  .food-list{display:grid;grid-template-columns:repeat(2, 1fr);max-width:445px;gap:13px 15px;margin-bottom:35px;}
+  .food-list span{display:flex;gap:8px;align-items:center;font-size:61px;font-weight:800;text-transform:uppercase;color:#fff;}
+  .food-list i{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);}
+  .text-arrow-link{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding-bottom:5px;
+    border-bottom:1px solid var(--cyan);
+    color:var(--cyan);
+    font-size:12px;
+    font-weight:800;
+  }
+  /* 10. Seção Eventos (Linha contínua integrada) */
+  .events-section{padding:130px 0;color:white;background:transparent;}
+  .events-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:60px;}
+  .events-heading h2{color:#fff;}
+  .events-heading > p{width:275px;margin:0 0 7px;color:rgba(255,255,255,0.7);font-size:13px;line-height:1.55;}
+  .events-list{margin-top:57px;border-top:1px solid rgba(255,255,255,0.15);}
+  .event-row{
+    min-height:104px;
+    display:grid;
+    grid-template-columns:60px minmax(150px, 1.15fr) 1.3fr 45px;
+    align-items:center;
+    gap:20px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+    transition:.22s;
+  }
+  .event-row:hover{padding-inline:16px;background:rgba(255,0,127,0.1);}
+  .event-row > span{color:var(--cyan);font:10px "Milany", monospace;}
+  .event-row h3{font-size:clamp(17px, 2.2vw, 28px);line-height:1;}
+  .event-row p{max-width:330px;margin:0;color:rgba(255,255,255,0.7);font-size:12px;line-height:1.45;}
+  .event-row a{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--pink);border-radius:50%;color:var(--pink);}
+  .event-row a:hover{background:var(--pink);color:#fff;box-shadow:0 0 15px var(--pink);transform:rotate(45deg);}
+  .events-cta{margin-top:37px;}
+  /* 11. Seção Visita / Horários (Card de horários mantido para destaque) */
+  .visit-section{padding:145px 0;background:transparent;}
+  .visit-section__top{display:flex;align-items:flex-end;justify-content:space-between;}
+  .visit-section__top > span{color:var(--cyan);font:10px "Milany", monospace;letter-spacing:.12em;text-transform:uppercase;}
+  .visit-grid{display:grid;grid-template-columns:.76fr 1.24fr;gap:16px;margin-top:53px;}
+  .schedule-card{
+    min-height:390px;
+    padding:30px;
+    color:#fff;
+    background:linear-gradient(135deg, rgba(255,0,127,0.15), rgba(157,0,255,0.15));
+    border:1px solid var(--pink);
+    border-radius:8px;
+  }
+  .schedule-card__icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--cyan);border-radius:50%;color:var(--cyan);}
+  .schedule-card__title{margin:45px 0 16px;color:var(--cyan);font:9px "Milany", monospace;letter-spacing:.13em;text-transform:uppercase;}
+  .schedule-card dl{margin:0;}
+  .schedule-card dl > div{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.15);}
+  .schedule-card dt{font-size:13px;}
+  .schedule-card dd{margin:0;font:10px "Nexa", monospace;color:var(--cyan);}
+  .schedule-card__note{margin:18px 0 0;color:rgba(255,255,255,0.7);font-size:11px;line-height:1.4;}
+  .location-card{
+    min-height:390px;
+    display:flex;
+    flex-direction:column;
+    background:rgba(14,7,30,0.5);
+    border:1px solid rgba(0,240,255,0.3);
+    border-radius:8px;
+  }
+  .location-card__map{flex:1;min-height:265px;overflow:hidden;position:relative;isolation:isolate;background:transparent;}
+  .location-card__map:before, .location-card__map:after{
+    content:"";
+    position:absolute;
+    inset:-13%;
+    z-index:-1;
+    background:repeating-linear-gradient(130deg, transparent 0 32px, rgba(255,0,127,0.3) 33px 36px, transparent 37px 69px);
+    transform:rotate(7deg);
+  }
+  .location-card__map:after{transform:rotate(-37deg);opacity:.72;}
+  .map-lines{
+    position:absolute;
+    top:58%;
+    left:0;
+    width:100%;
+    height:20px;
+    background:var(--cyan);
+    transform:rotate(-12deg);
+    box-shadow:0 0 15px var(--cyan);
+  }
+  .map-pin{
+    position:absolute;
+    top:30%;
+    left:55%;
+    width:59px;
+    height:59px;
+    display:grid;
+    border-radius:90% 0% 90% 0;
+    transform:rotate(-45deg);
+    background:var(--pink);
+    color:white;
+    box-shadow:0 0 20px var(--pink);
+  }
+  .map-pin svg{transform:rotate(45deg);}
+  .map-pin img{transform:rotate(45deg); top: -10px; left:18px; position: absolute;}
+  .map-label{
+    position:absolute;
+    top:33%;
+    left:calc(57% + 54px);
+    font:18px/.95 'Nexa', cursive;
+    letter-spacing:.02em;
+    color:#fff;
+    text-shadow:0 0 10px var(--pink);
+  }
+  .map-label small{font:8px "Milany", monospace;letter-spacing:.04em;color:var(--cyan);}
+  .location-card__details{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 30px;}
+  .location-card__details h3{font:22px/1.08 'Nexa', cursive;color:#fff;}
+  .round-link--small{width:52px;height:52px;flex:none;background:var(--pink);color:white;}
+  .round-link--small:hover{background:var(--cyan);color:var(--bg);}
+  /* FAQ */
+  .faq-section{width:min(100%, 730px);margin:108px auto 0;}
+  .faq-section details{border-bottom:1px solid rgba(255,255,255,0.15);}
+  .faq-section summary{
+    min-height:66px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    list-style:none;
+    cursor:pointer;
+    font-size:30px;
+    font-weight:800;
+    color:#fff;
+  }
+  .faq-section summary::-webkit-details-marker{display:none;}
+  .faq-section summary svg{color:var(--pink);transition:.2s;}
+  .faq-section details[open] summary svg{transform:rotate(180deg);}
+  .faq-section details p{max-width:570px;margin:-3px 0 20px;color:rgba(255,255,255,0.75);font-size:13px;line-height:1.55;}
+  /* 12. Banner Final & Rodapé */
+  .closing-banner{min-height:570px;position:relative;color:#fff;display:flex;align-items:center;isolation:isolate;}
+  .closing-banner__image, .closing-banner__shade{position:absolute;inset:0;}
+  .closing-banner__shade{z-index:-1;background:linear-gradient(90deg, #05020adc, #05020a61 63%, #05020a38);}
+  .closing-banner__content{padding-block:80px;}
+  /* CORREÇÃO DOS CLIQUES: camadas visuais não podem cobrir os links. */
+  .hero__media,
+  .hero__overlay,
+  .hero__grid,
+  .closing-banner__image,
+  .closing-banner__shade {
+    pointer-events: none;
+  }
+  .hero__content,
+  .closing-banner__content {
+    position: relative;
+    z-index: 1;
+  }
+  /* As âncoras chegam abaixo do cabeçalho fixo. */
+  #sobre, #atracoes { scroll-margin-top: 92px; }
+
+  .closing-banner h2{max-width:800px;margin-bottom:35px;color:#fff;font-size:clamp(48px, 6.4vw, 96px);}
+  .site-footer{padding:54px 0 28px;color:#fff;background:#05020a;border-top:1px solid rgba(255,255,255,0.1);}
+  .footer-top{display:grid;grid-template-columns:.8fr 1fr auto;gap:40px;align-items:center;padding-bottom:48px;}
+  .footer-top p{max-width:280px;margin:0;color:rgba(255,255,255,0.6);font-size:12px;line-height:1.5;}
+  .socials{display:flex;gap:9px;}
+  .socials a{width:67px;height:67px;display:grid;place-items:center;border:1px solid rgba(255,255,255,0.3);border-radius:50%;}
+  .socials a:hover{color:var(--bg);background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 12px var(--cyan);}
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:21px;
+    border-top:1px solid rgba(255,255,255,0.1);
+    color:rgba(255,255,255,0.5);
+    font:8px "Milany", monospace;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+  }
+  .whatsapp-float{
+    position:fixed;
+    z-index:29;
+    right:23px;
+    bottom:22px;
+    width:49px;
+    height:49px;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    background:#25d366;
+    border-radius:50%;
+    box-shadow:0 0 20px rgba(37,211,102,0.6);
+    transition:.17s;
+  }
+  .whatsapp-float:hover{transform:scale(1.07);}
+  /* Keyframes de Animações */
+  @keyframes spin{
+    to{transform:rotate(360deg);}
+  }
+  @keyframes bounce{
+    to{transform:translateY(5px);}
+  }
+  @keyframes pulse{
+    50%{opacity:.35;transform:scale(.7);}
+  }
+  @keyframes breathe{
+    to{transform:scale(1.04);}
+  }
+  @keyframes galleryin{
+    from{opacity:.2;transform:scale(1.03);}
+    to{opacity:1;transform:scale(1);}
+  }
+  /* 13. Responsividade (Media Queries) */
+  @media (max-width: 850px){
+    .site-header__inner{height:68px;}
+    .hero{min-height:680px;height:100svh;}
+    .hero h1{font-size:clamp(55px, 15vw, 108px);}
+    .hero__disc{width:78px;height:78px;right:8%;top:16%;}
+    .hero__scroll{left:20px;transform:none;}
+    .hero__side-note{right:14px;}
+    .intro-section{padding-top:105px;}
+    .intro-section__kicker{position:static;margin-bottom:30px;}
+    .intro-section__content{margin:0;}
+    .intro-section__body{margin:32px 0 0 auto;}
+    .intro-section h2, .section-heading h2, .experience-copy h2, .food-copy h2, .events-heading h2, .visit-section h2{
+      font-size:clamp(45px, 6.1vw, 85px);
+    }
+    .attractions-section, .events-section{padding-block:90px;}
+    .attractions-grid{grid-template-columns:1fr 1fr;min-height:auto;}
+    .attraction-card:first-child{grid-column:span 2;min-height:390px;}
+    .attraction-card{min-height:430px;}
+    .experience-section{padding-block:100px;}
+    .experience-grid, .food-section__grid{grid-template-columns:1fr;}
+    .experience-gallery{height:450px;}
+    .food-image-wrap{margin:0 auto;}
+    .food-copy{max-width:620px;}
+    .events-heading{align-items:start;flex-direction:column;gap:28px;}
+    .visit-section{padding-block:100px;}
+    .visit-grid{grid-template-columns:1fr;}
+    .location-card__map{min-height:250px;}
+  }
+  @media (max-width: 560px){
+    .container, .site-header__inner{width:min(100% - 32px, 1240px);}
+    .hero__content{padding-top:72px;}
+    .hero__copy{font-size:14px;}
+    .hero__actions{align-items:flex-start;flex-direction:column;gap:17px;}
+    .hero__disc{display:none;}
+    .hero__scroll{bottom:17px;}
+    .hero__side-note{bottom:16px;font-size:14px;}
+    .intro-section{padding-bottom:65px;}
+    .intro-section h2, .section-heading h2, .experience-copy h2, .food-copy h2, .events-heading h2, .visit-section h2{
+      font-size:clamp(42px, 12.6vw, 62px);
+    }
+    .intro-section__body{grid-template-columns:1fr 86px;gap:18px;}
+    .round-link{width:82px;height:82px;font-size:8px;}
+    .intro-stats{margin-top:78px;}
+    .intro-stats > div{flex-direction:column;align-items:flex-start;gap:8px;padding:17px 10px 0;}
+    .intro-stats span{font-size:8px;}
+    .section-heading{flex-direction:column;align-items:start;gap:21px;margin-bottom:33px;}
+    .section-heading__aside{width:250px;}
+    .attractions-grid{display:flex;overflow-x:auto;margin-inline:-16px;padding-inline:16px 35px;scroll-snap-type:x mandatory;}
+    .attraction-card, .attraction-card:first-child{min-width:80vw;min-height:426px;scroll-snap-align:start;}
+    .experience-section__top{display:block;}
+    .experience-section__label{margin-top:8px;}
+    .experience-grid{gap:32px;}
+    .experience-copy > p{margin-bottom:30px;}
+    .experience-gallery{height:425px;}
+    .gallery-main{width:77%;box-shadow:0 0 15px var(--cyan);}
+    .food-section{padding-block:84px;}
+    .food-image-wrap{height:470px;}
+    .food-sticker{left:-20px;bottom:28px;width:88px;height:88px;font-size:50px;}
+    .food-list{grid-template-columns:1fr;}
+    .events-heading > p{width:auto;}
+    .event-row{grid-template-columns:30px 1fr 35px;min-height:108px;gap:12px;}
+    .event-row p{display:none;}
+    .event-row h3{font-size:18px;}
+    .visit-section__top{align-items:start;}
+    .visit-section__top > span{display:none;}
+    .visit-grid{margin-top:37px;}
+    .schedule-card{padding:24px;}
+    .location-card__details{padding:22px;}
+    .location-card__details h3{font-size:19px;}
+    .map-label{font-size:15px;left:calc(57% + 42px);}
+    .faq-section{margin-top:75px;}
+    .closing-banner{min-height:505px;}
+    .closing-banner h2{font-size:clamp(44px, 12vw, 66px);}
+    .footer-top{grid-template-columns:1fr;gap:25px;}
+    .footer-bottom{display:block;font-size:14px;line-height:1.6;}
+    .footer-bottom span:last-child{margin-top:7px;}
+    .whatsapp-float{right:16px;bottom:16px;}
+  }
+  /* MENU MOBILE DO TIME — aplicado somente ao menu do Index. Demais seções e seus breakpoints permanecem inalterados. */
+  @media (max-width: 1050px){
+    .site-header__inner{height:72px;}
+    .main-nav, .header-cta{display:none;}
+    .menu-trigger{display:block;}
+    .mobile-menu{
+      position:fixed;
+      z-index:29;
+      top:72px;
+      left:0;
+      right:0;
+      display:block;
+      padding:24px clamp(16px, 4vw, 64px) 28px;
+      max-height:calc(100svh - 72px);
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      background:#05020a;
+      color:#fff;
+      border-bottom:1px solid #ff43bd;
+      box-shadow:0 15px 22px #000c;
+      transform:translateY(-120%);
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      transition:transform .28s ease, opacity .28s ease, visibility .28s ease;
+    }
+    .mobile-menu.open{transform:translateY(0);opacity:1;visibility:visible;pointer-events:auto;}
+    .mobile-menu a:not(.btn){
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:15px 2px;
+      border-bottom:1px solid #ffffff1a;
+      font:600 19px/1.3 Archivo, system-ui, sans-serif;
+      letter-spacing:.02em;
+    }
+    .mobile-menu a:hover{color:#7aeaff;}
+    .mobile-menu a span{color:#7aeaff;}
+    .mobile-menu .btn{
+      display:inline-flex;
+      align-items:center;
+      width:auto;
+      margin-top:22px;
+      padding:12px 20px;
+      min-height:0;
+      border:0;
+      border-radius:999px;
+      background:#ff43bd;
+      color:#fff;
+      font:700 12px/1.4 Archivo, system-ui, sans-serif;
+      letter-spacing:.08em;
+      text-transform:none;
+    }
+  }
+  @media (max-width: 520px){
+    .site-header__inner{height:66px;}
+    .menu-trigger{min-width:44px;min-height:42px;padding:5px 8px;font-size:26px;}
+    .mobile-menu{top:66px;max-height:calc(100svh - 66px);}
+  }
+  /* AJUSTE DE ESPAÇAMENTO / LEITURA — 12 NOV 2026 Mantém as cores, fontes, navegação e animações originais. Desktop: utiliza melhor as late */
+  :root{--layout-lateral:clamp(20px, 3.4vw, 70px);--layout-largura:1520px;--layout-entre-colunas:clamp(28px, 5.5vw, 106px);}
+  .container,
+    .site-header__inner{width:min(calc(100% - 2 * var(--layout-lateral)), var(--layout-largura));margin-inline:auto;}
+  .hero__content,
+    .closing-banner__content,
+    .intro-section__content,
+    .experience-copy,
+    .food-copy{text-align:left;}
+  .hero h1,
+    .intro-section h2,
+    .section-heading h2,
+    .experience-copy h2,
+    .food-copy h2,
+    .events-heading h2,
+    .visit-section h2,
+    .closing-banner h2{
+    line-height:1.18;
+    overflow-wrap:break-word;
+    text-wrap:pretty;
+    padding-block:.055em;
+  }
+  .hero h1{max-width:min(100%, 1180px);font-size:clamp(56px, 7.7vw, 119px);margin-bottom:26px;}
+  .hero__copy{max-width:500px;line-height:1.75;}
+  .hero__actions{gap:clamp(16px, 2.5vw, 30px);flex-wrap:wrap;}
+  .intro-section__content{width:100%;max-width:none;margin-inline:0;}
+  .intro-section__content h2{max-width:1120px;}
+  .intro-section__body{
+    width:min(100%, 800px);
+    margin:34px 0 0;
+    gap:clamp(22px, 3.5vw, 55px);
+    grid-template-columns:minmax(0, 1fr) auto;
+    align-items:center;
+  }
+  .intro-section__body p{line-height:1.9;}
+  .intro-stats{gap:22px;margin-top:85px;}
+  .intro-stats > div{min-width:0;gap:18px;}
+  .intro-stats strong{line-height:1.12;}
+  .intro-stats span{line-height:1.6;overflow-wrap:anywhere;}
+  .section-heading,
+  .events-heading,
+  .visit-section__top{gap:clamp(28px, 5vw, 84px);}
+  .section-heading__aside{width:min(100%, 350px);flex:none;line-height:1.8;}
+  .attractions-grid{gap:clamp(16px, 2vw, 32px);}
+  .attraction-card__copy h3{line-height:1.18;overflow-wrap:break-word;}
+  .attraction-card__copy p{line-height:1.7;}
+  .experience-grid{grid-template-columns:minmax(0, 1fr) minmax(0, 1.06fr);gap:var(--layout-entre-colunas);align-items:center;}
+  .experience-copy > p{max-width:520px;line-height:1.8;}
+  .experience-gallery{width:100%;max-width:750px;}
+  .food-section__grid{grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr);gap:var(--layout-entre-colunas);align-items:center;}
+  .food-image-wrap{width:min(100%, 540px);margin-left:0;}
+  .food-copy{min-width:0;}
+  .food-copy__body{max-width:580px;line-height:1.85;}
+  .food-list{max-width:550px;gap:20px 30px;}
+  .food-list span{line-height:1.5;}
+  .events-heading > p{width:min(100%, 385px);line-height:1.75;}
+  .event-row{grid-template-columns:48px minmax(0, 1.15fr) minmax(0, 1fr) 44px;gap:clamp(18px, 3vw, 54px);padding-block:16px;}
+  .event-row h3{line-height:1.24;overflow-wrap:anywhere;}
+  .event-row p{max-width:460px;line-height:1.75;}
+  .visit-grid{grid-template-columns:minmax(0, .86fr) minmax(0, 1.14fr);gap:30px;}
+  .schedule-card dl > div{gap:16px;}
+  .schedule-card dd{text-align:right;white-space:nowrap;}
+  .location-card__details{flex-wrap:wrap;}
+  .location-card__details h3{line-height:1.35;overflow-wrap:anywhere;}
+  .faq-section{width:min(100%, 980px);margin:105px 0 0;}
+  .faq-section summary{line-height:1.5;gap:16px;padding-block:14px;}
+  .faq-section details p{max-width:850px;line-height:1.8;}
+  .closing-banner h2{max-width:1100px;}
+  .footer-top{gap:clamp(25px, 4vw, 70px);}
+  @media (max-width: 1050px){
+    .hero h1{font-size:clamp(49px, 8.5vw, 85px);}
+    .experience-grid,
+      .food-section__grid{gap:clamp(28px, 5vw, 60px);}
+    .section-heading__aside{width:min(100%, 330px);}
+  }
+  @media (max-width: 850px){
+    .intro-section__content{margin:0;}
+    .experience-grid,
+      .food-section__grid,
+      .visit-grid{grid-template-columns:minmax(0, 1fr);}
+    .food-image-wrap{margin-inline:0;width:min(100%, 520px);}
+    .food-copy{max-width:none;}
+    .events-heading > p{width:min(100%, 500px);}
+    .event-row{grid-template-columns:35px minmax(0, 1fr) minmax(0, 1fr) 40px;gap:18px;}
+    .intro-stats{gap:10px;}
+    .faq-section{margin-top:75px;}
+  }
+  @media (max-width: 560px){
+    :root{--layout-lateral:20px;}
+    .hero h1{font-size:clamp(43px, 11vw, 65px);line-height:1.2;}
+    .intro-section h2,
+      .section-heading h2,
+      .experience-copy h2,
+      .food-copy h2,
+      .events-heading h2,
+      .visit-section h2{
+      font-size:clamp(37px, 10.6vw, 57px);
+      line-height:1.2;
+    }
+    .closing-banner h2{font-size:clamp(39px, 10.5vw, 58px);}
+    .hero__content{padding-top:85px;}
+    .intro-section__body{width:100%;grid-template-columns:minmax(0, 1fr) 82px;gap:14px;}
+    .intro-stats{gap:6px;}
+    .intro-stats > div{padding-inline:8px;}
+    .intro-stats span{font-size:9px;}
+    .section-heading{gap:22px;}
+    .section-heading__aside{width:100%;}
+    .food-list{gap:15px;}
+    .food-image-wrap{width:100%;}
+    .event-row{grid-template-columns:30px minmax(0, 1fr) 38px;gap:12px;}
+    .event-row p{display:none;}
+    .event-row h3{font-size:18px;}
+    .schedule-card dl > div{gap:10px;}
+    .faq-section{width:100%;}
+    .footer-top{gap:25px;}
+  }
+  @media (max-width: 360px){
+    :root{--layout-lateral:16px;}
+    .hero h1{font-size:42px;}
+    .intro-stats strong{font-size:36px;}
+    .intro-stats span{font-size:8px;}
+  }
+  /* LEGIBILIDADE — textos pequenos levemente maiores e mais fortes Alteração restrita à tipografia secundária; títulos intactos. */
+  .eyebrow, .intro-section__kicker, .experience-section__label,
+    .attraction-card__copy > span, .loop-indicator,
+    .gallery-main__overlay p, .gallery-controls button,
+    .hero__scroll, .hero__side-note, .visit-section__top > span,
+    .schedule-card__title, .map-label small,
+    .event-row > span, .footer-bottom{
+    font-size:12px;
+    font-weight:700;
+    line-height:1.55;
+  }
+  .main-nav, .main-nav a, .header-cta,
+    .eyebrow, .btn, .food-list span,
+    .round-link, .attraction-card__copy p,
+    .section-heading__aside, .event-row p,
+    .schedule-card dt, .schedule-card dd,
+    .schedule-card__note, .faq-section details p,
+    .footer-top p{
+    font-size:20px;
+    font-weight:700;
+    line-height:1.55;
+  }
+  .hero__copy, .intro-section__body p, .experience-copy > p,
+    .food-copy__body, .events-heading > p{
+    font-size:clamp(15px, 1.12vw, 17px);
+    font-weight:600;
+  }
+  .intro-stats span, .media-toggle, .footer-top p,
+    .attraction-card__number, .food-sticker,
+    .socials a, .schedule-card__note{
+    font-size:20px;
+    font-weight:700;
+    line-height:1.5;
+  }
+  .event-row h3, .attraction-card__copy h3{font-weight:600;}
+  @media (max-width: 560px){
+    .eyebrow, .intro-section__kicker, .experience-section__label,
+      .hero__scroll, .hero__side-note, .attraction-card__copy > span,
+      .loop-indicator, .gallery-main__overlay p,
+      .schedule-card__title, .map-label small, .footer-bottom{
+      font-size:11px;
+      line-height:1.5;
+    }
+    .intro-stats span{font-size:11px;line-height:1.4;}
+    .round-link{font-size:11px;}
+    .media-toggle{font-size:11px;}
+    .food-list span, .event-row p, .schedule-card dt,
+      .schedule-card dd, .faq-section details p{font-size:13px;}
+    .hero__copy, .intro-section__body p,
+      .experience-copy > p, .food-copy__body{font-size:15px;}
+  }
+
+  /* ================================================================
+     ALINHAMENTO DOS RÓTULOS (01 / 02 / 03)
+     Mantém índices e chamadas de cada seção na mesma linha-base.
+     A estrutura se adapta à largura da tela, sem depender do zoom.
+     ================================================================ */
+
+  /* Remove o posicionamento absoluto que causava desalinhamentos. */
+  .intro-section__kicker {
+    position: static;
+    inset: auto;
+    padding: 0;
+    margin: 0;
+    width: max-content;
+    max-width: 100%;
+    line-height: 1.55;
+    white-space: normal;
+    align-self: baseline;
+  }
+  .intro-section__content {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+  }
+  .intro-section__content > .eyebrow {
+    padding: 0;
+    line-height: 1.55;
+  }
+  .intro-section__content h2 {
+    max-width: 100%;
+    line-height: 1.25;
+  }
+
+  /* Desktop e tablet horizontal: as duas etiquetas compartilham
+     a MESMA linha de grid e o navegador alinha suas fontes pela baseline. */
+  @media (min-width: 761px) {
+    .intro-section.container {
+      display: grid;
+      grid-template-columns: clamp(140px, 15vw, 205px) minmax(0, 1fr);
+      column-gap: clamp(22px, 3.3vw, 52px);
+      align-items: baseline;
+    }
+    .intro-section__kicker {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .intro-section__content {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .intro-stats {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+
+  /* Seções 02 e 03: numeração e texto auxiliar com topo consistente. */
+  .experience-section__top {
+    align-items: baseline;
+  }
+  .experience-section__top > .eyebrow,
+  .experience-section__label {
+    line-height: 1.55;
+  }
+  .visit-section__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: clamp(20px, 4vw, 64px);
+    row-gap: 0;
+    align-items: baseline;
+  }
+  .visit-section__top > div {
+    display: contents;
+  }
+  .visit-section__top .eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: baseline;
+  }
+  .visit-section__top > span {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: baseline;
+    line-height: 1.55;
+  }
+  .visit-section__top h2 {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  /* Celulares: rótulo acima do título; nenhuma sobreposição. */
+  @media (max-width: 760px) {
+    .intro-section.container {
+      display: block;
+    }
+    .intro-section__kicker {
+      margin-bottom: 16px;
+    }
+    .intro-section__content {
+      width: 100%;
+    }
+  }
+  @media (max-width: 560px) {
+    .intro-section__content h2 { line-height: 1.27; }
+    .intro-section__body {
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      gap: 20px;
+    }
+    .intro-section__body .round-link { justify-self: start; }
+
+
+
+
+  }
+  </style>
+  <!-- Personalização de fontes e tamanhos: editar Tipografia.css -->
+  <link rel="stylesheet" href="tipografia.css">
+
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body class="db-page-index">
+
+  <!-- Canvas WebGL e Linhas de Grade Neon -->
+  <canvas id="webgl"></canvas>
+  <div class="grid-lines" id="gridLines">
+    <div class="h-line"></div>
+  </div>
+
+  <main class="site-shell" id="inicio">
+
+    <!-- Header / Navbar -->
+      <!-- Menu principal compartilhado: estilos navbar.css, comportamento menu.js. -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="logo" href="index.html#inicio" aria-label="DiscoBowl — página inicial">
+        <img src="IMG/Icons Disco/logo site.png" width="180" height="60" alt="DiscoBowl">
+      </a>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="index.html#sobre" aria-current="page">Sobre</a>
+        <a href="times_index.html">Competição</a>
+        <a href="revista.html">Revista</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="equipe.html">Sobre Nós</a>
+      </nav>
+      <a class="header-cta" href="#reserva" rel="noopener noreferrer">Reserva</a>
+      <button type="button" class="menu-trigger" id="menuTrigger" aria-controls="mobileMenu" aria-expanded="false" aria-label="Abrir menu">☰</button>
+    </div>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Menu para celular" inert>
+      <a href="index.html#sobre" aria-current="page">Sobre <span aria-hidden="true">↘</span></a>
+      <a href="times_index.html">Competição <span aria-hidden="true">↘</span></a>
+      <a href="revista.html">Revista <span aria-hidden="true">↘</span></a>
+      <a href="eventos.html">Eventos <span aria-hidden="true">↘</span></a>
+      <a href="equipe.html">Sobre Nós <span aria-hidden="true">↘</span></a>
+      <a class="mobile-menu__cta" href="#reserva" rel="noopener noreferrer" style="font-size: 20px;">Reserva </a>
+    </nav>
+  </header>
+  <button type="button" class="menu-backdrop" id="menuBackdrop" aria-label="Fechar menu" hidden></button>
+
+    <!-- Menu Mobile -->
+    
+    
+
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media"></div>
+      <div class="hero__overlay"></div>
+      <div class="hero__grid"></div>
+      <div class="hero__content container">
+        <p class="eyebrow light"><span class="eyebrow__dot"></span></p>
+        <h1 id="hero-title">Deixe os bons <br> momentos <em>rolarem.</em></h1>
+        <p class="hero__copy">Boliche, bar e nostalgia em uma experiência que não cabe em uma só jogada.</p>
+        <div class="hero__actions">
+          <a class="btn btn--pink" href="#atracoes">Conheça o espaço ↘</a>
+          <a class="hero__text-link" href="#sobre">Vem entender ↘</a>
+        </div>
+      </div>
+      <div class="hero__side-note">CATANDUVA — SP <span>•</span> 2026</div>
+      <a href="#atracoes" class="hero__scroll">role para descobrir ↓</a>
+      <div class="hero__disc"><span></span></div>
+    </section>
+
+    <!-- Sobre / Conceito -->
+    <section class="intro-section container" id="sobre">
+      <div class="intro-section__kicker" ></div>
+      <div class="intro-section__content">
+        <p class="eyebrow">mais que boliche</p>
+        <h2>A atração que<br><em>Catanduva</em> estava esperando.</h2>
+        <div class="intro-section__body">
+          <p>O DiscoBowl é a nossa forma de colocar a diversão de volta no centro da cidade. Uma casa feita para jogar, brindar, comer bem e esquecer o relógio, com o brilho das melhores décadas aceso em cada detalhe.</p>
+          <a href="#visite" class="round-link">Conheça<br>a casa ↘</a>
+        </div>
+      </div>
+      <div class="intro-stats" >
+        <div><strong>8</strong><span>pistas<br>automatizadas</span></div>
+        <div><strong>∞</strong><span>motivos<br>para voltar</span></div>
+        <div><strong>80s</strong><span>de inspiração,<br>sem saudade</span></div>
+      </div>
+    </section>
+
+    <!-- Atrações -->
+    <section class="attractions-section" id="atracoes">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow light">Conheça nossa Competição</p>
+            <h2>Escolha<br>seu <em>favorito.</em></h2>
+          </div>
+          <p class="section-heading__aside">Veja um pouco das equipes do primeiro torneio de boliche da DiscoBowl</p>
+        </div>
+        <div class="attractions-grid">
+          <article class="attraction-card">
+            <img src="IMG/3 faraônicas.png" loading="lazy" alt="Equipe 1" />
+            <div class="attraction-card__shade"></div>
+            <b class="attraction-card__number">01</b>
+            <button class="media-toggle"><a href="times_index.html">▶ ver equipe </a></button>
+            <div class="attraction-card__copy">
+              <span>Equipe 1</span>
+              <h3>Faraômicas</h3>
+              <p>Grupo amador com forte espírito competitivo e torcida animada nas noites de campeonato.</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="IMG/2 celeste.png" loading="lazy" alt="Equipe 2" />
+            <div class="attraction-card__shade"></div>
+            <b class="attraction-card__number">02</b>
+            <button class="media-toggle"><a href="times_index.html">▶ ver equipe </a></button>
+            <div class="attraction-card__copy">
+              <span>Equipe 2</span>
+              <h3>Celestes</h3>
+              <p>Time focado em jogadas de precisão e estratégia rápida, destaque na estrela do time Leticia.</p>
+            </div>
+          </article>
+          <article class="attraction-card">
+            <img src="IMG/1 arraias.png" loading="lazy" alt="Equipe 3
+            " />
+            <div class="attraction-card__shade"></div>
+            <b class="attraction-card__number">03</b>
+            <button class="media-toggle"><a href="times_index.html">▶ ver equipe </a> </button>
+            <div class="attraction-card__copy">
+              <span>Equipe 3</span>
+              <h3>Arraias</h3>
+              <p>Equipe veterana da casa, conhecida pelos strikes consecutivos e alta performance em torneios.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experiência & Galeria Interativa -->
+    <section class="experience-section container">
+      <div class="experience-section__top">
+        <p class="eyebrow">da pista para a memória</p>
+        <div class="experience-section__label"></div>
+      </div>
+      <div class="experience-grid">
+        <div class="experience-copy">
+          <h2>É sobre quem<br>você traz <em>junto.</em></h2>
+          <p>Família, amigos, crushes, colegas de trabalho. Tem espaço para todas as histórias — e para uma boa rivalidade no placar.</p>
+          <div class="gallery-controls">
+            <button class="active" data-gallery="0">01</button>
+            <button data-gallery="1">02</button>
+            <button data-gallery="2">03</button>
+          </div>
+        </div>
+        <div class="experience-gallery">
+          <div class="gallery-main">
+            <img id="galleryMain" src="IMG/boliche friends.jpg" loading="lazy" alt="Amigos se divertindo no boliche" />
+            <div class="gallery-main__overlay">
+              <p id="galleryKicker">noite de amigos</p>
+              <span id="galleryQuote">Aqui, qualquer terça pode virar história.</span>
+            </div>
+          </div>
+          <div class="gallery-stack">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cardápio / Gastronomia -->
+    <section class="food-section" id="cardapio">
+      <div class="container food-section__grid">
+        <div class="food-image-wrap">
+          <img src="IMG/download (2).jpg" loading="lazy" alt="Hambúrguer, milkshake e drink temático" />
+          <span class="food-sticker">sabor<br>em alta</span>
+        </div>
+        <div class="food-copy">
+          <p class="eyebrow">apetite para a noite</p>
+          <h2>Quando a fome<br>entra no <em>jogo.</em></h2>
+          <p class="food-copy__body">Nosso cardápio segue o mesmo ritmo da casa: sem fórmula pronta e com bastante personalidade. Tem hambúrguer artesanal, porção para dividir, drinks coloridos para finalizar o replay.</p>
+          <div class="food-list">
+            <span><i></i> smash burgers</span>
+            <span><i></i> porções</span>
+            <span><i></i> drinks temáticos</span>
+            <span><i></i> bebidas</span>
+          </div>
+          <a class="text-arrow-link" href="https://wa.me/5517999999999" target="_blank">Descubra o cardápio ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Eventos -->
+    <section class="events-section" id="eventos">
+      <div class="container">
+        <div class="events-heading">
+          <div>
+            <p class="eyebrow light">reúna sua turma</p>
+            <h2>Todo mundo<br>tem uma <em>jogada.</em></h2>
+          </div>
+          <p>Seu evento não precisa seguir o mesmo roteiro de sempre. Aqui, a pista é só o começo.</p>
+        </div>
+        <div class="events-list">
+          <article class="event-row">
+            <span>01</span>
+            <h3>Festas de aniversário</h3>
+            <p>Um aniversário com pista, playlist e zero cara de mesmice.</p>
+            <a href="eventos.html">↗</a>
+          </article>
+          <article class="event-row">
+            <span>02</span>
+            <h3>Confraternizações</h3>
+            <p>A turma reunida para competir, brindar e guardar boas histórias.</p>
+            <a href="eventos.html">↗</a>
+          </article>
+          <article class="event-row">
+            <span>03</span>
+            <h3>Eventos corporativos</h3>
+            <p>Um formato leve e memorável para aproximar o seu time.</p>
+            <a href="eventos.html">↗</a>
+          </article>
+          <article class="event-row">
+            <span>04</span>
+            <h3>Torneios amadores</h3>
+            <p>Tabela, rivalidade saudável e a taça esperando pelo próximo campeão.</p>
+            <a href="eventos.html" >↗</a>
+          </article>
+        </div>
+        <a class="btn btn--yellow events-cta" href="eventos.html">Planeje seu evento ↗</a>
+      </div>
+    </section>
+
+    <!-- Horários, Localização & FAQ -->
+    <section class="visit-section container" id="visite">
+      <div class="visit-section__top">
+        <div>
+          <p class="eyebrow">vem pro jogo</p>
+          <h2>A gente<br>te espera <em>aqui.</em></h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <div class="schedule-card">
+          <div class="schedule-card__icon">◷</div>
+          <p class="schedule-card__title">Horários</p>
+          <dl>
+            <div><dt>Terça a quinta</dt><dd>17h — 23h</dd></div>
+            <div><dt>Sexta</dt><dd>17h — 00h</dd></div>
+            <div><dt>Sábado</dt><dd>14h — 00h</dd></div>
+            <div><dt>Domingo</dt><dd>14h — 22h</dd></div>
+          </dl>
+          <p class="schedule-card__note">Segundas: fechados para recarregar as luzes.</p>
+        </div>
+        <div class="location-card">
+          <div class="location-card__map">
+            <div class="map-lines"></div>
+            <div class="map-pin"><img src="IMG/pin.branco.png" height="80px"></div>
+            <div class="map-label">DiscoBowl<br><small>Catanduva — SP</small></div>
+          </div>
+          <div class="location-card__details">
+            <div>
+              <p class="eyebrow">onde estamos</p>
+              <h3>Rua Sete de Setembro, 889<br>Catanduva — SP</h3>
+            </div>
+            <a class="round-link round-link--small" href="https://maps.app.goo.gl/UQUHHs7P9PUBuWMu9" target="_blank"><img src="IMG/mapa icone.png" height="40px"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-section">
+        <p class="eyebrow">perguntas rápidas</p>
+        <details>
+          <summary>Preciso levar sapato de boliche? <span>⌄</span></summary>
+          <p>Não. A gente fornece o calçado apropriado para a pista. É só chegar, escolher seu tamanho e entrar no jogo.</p>
+        </details>
+        <details>
+          <summary>Crianças podem jogar? <span>⌄</span></summary>
+          <p>Sim! O DiscoBowl foi pensado para reunir todas as gerações. Nossa equipe orienta a melhor experiência para cada faixa etária.</p>
+        </details>
+        <details>
+          <summary>Precisa reservar antes? <span>⌄</span></summary>
+          <p>Para grupos, aniversários e fins de semana, recomendamos chamar no WhatsApp para consultar a disponibilidade.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Banner Final -->
+    <section class="closing-banner" id="reserva">
+      <div class="closing-banner__image"></div>
+      <div class="closing-banner__shade"></div>
+      <div class="closing-banner__content container">
+        <p class="eyebrow light" >seu próximo rolê começa aqui</p>
+        <h2>Junte a galera<br>e venha fazer <em>um strike.</em></h2>
+        <a href="https://wa.me/5517999999999" class="btn btn--pink"  target="_blank">Faça sua reserva ↗</a>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <a class="logo" href="#inicio">
+            <img src="IMG/Icons Disco/Prancheta 2_1.png" height="100
+            vh" alt="Logótipo DiscoBowl">
+          </a>
+          <p>A melhor experiência em boliche e entretenimento de Catanduva.</p>
+          <div class="socials">
+            <a href="https://wa.me/5517999999999"><img src="IMG/zap.png" height="45px"></a>
+            <a href="https://www.instagram.com/discobowlcatanduva?srtk=MTY3MWk3dTNwMDdmdA=="><img src="IMG/instagram.png" height="45px"></a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 DiscoBowl. Todos os direitos reservados.</span>
+          <span>Catanduva, SP · Deixe os bons momentos rolarem</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ==========================================================================
+     Script de Interação UI (Navegação, Galeria e Botões)
+     ========================================================================== -->
+  <script>
+    // Navegação compartilhada: menu.js (sem código duplicado nesta página).
+
+    // Navegação do Botão "Ver Equipes"
+    
+
+    // Controle da Galeria de Fotos
+    const gallery = [
+      { image: 'IMG/boliche friends.jpg', kicker: 'noite de amigos', quote: 'Aqui, qualquer terça pode virar história.' },
+      { image: 'IMG/Bola_vermelha.png', kicker: 'modo arcade', quote: 'Uma pausa do jogo? Só para jogar mais.' },
+      { image: 'IMG/comida.jpg', kicker: 'pausa gostosa', quote: 'Petiscos, drinks e aquelea lanches de respeito.' }
+    ];
+
+    const galleryButtons = document.querySelectorAll('[data-gallery]');
+    const galleryMain = document.getElementById('galleryMain');
+    const galleryKicker = document.getElementById('galleryKicker');
+    const galleryQuote = document.getElementById('galleryQuote');
+
+    galleryButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const item = gallery[Number(button.dataset.gallery)];
+        galleryMain.src = item.image;
+        galleryKicker.textContent = item.kicker;
+        galleryQuote.textContent = item.quote;
+        galleryButtons.forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+  </script>
+
+  <!-- ==========================================================================
+     Script de Animação 3D / Canvas WebGL (Three.js)
+     ========================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+
+    /* ------------ Linhas de Grade Verticais ------------ */
+    const gridLines = document.getElementById('gridLines');
+    if (gridLines) {
+      for (let i = 1; i <= 5; i++) {
+        const line = document.createElement('div');
+        line.className = 'v-line';
+        line.style.left = (i / 6 * 100) + '%';
+        
+        const top = document.createElement('div');
+        top.className = 'grid-dot top';
+        
+        const bot = document.createElement('div');
+        bot.className = 'grid-dot bottom';
+        
+        line.appendChild(top);
+        line.appendChild(bot);
+        gridLines.appendChild(line);
+      }
+    }
+
+    /* ------------ Configuração Inicial do Three.js ------------ */
+    const canvas = document.getElementById('webgl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(innerWidth < 820 ? 65 : 45, innerWidth / innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 8.5);
+
+    /* ------------ Shader de Fundo Gradiente ------------ */
+    const bgUniforms = {
+      uTime: { value: 0 },
+      uScroll: { value: 0 },
+      uResolution: { value: new THREE.Vector2(innerWidth, innerHeight) }
+    };
+    const bgScene = new THREE.Scene();
+    const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    
+    bgScene.add(new THREE.Mesh(
+      new THREE.PlaneGeometry(2, 2),
+      new THREE.ShaderMaterial({
+        depthTest: false,
+        depthWrite: false,
+        uniforms: bgUniforms,
+        vertexShader: `
+          varying vec2 vUv;
+          void main(){
+            vUv = uv;
+            gl_Position = vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          precision highp float;
+          varying vec2 vUv;
+          uniform float uTime;
+          uniform float uScroll;
+          uniform vec2 uResolution;
+
+          void main(){
+            vec2 uv = vUv;
+            float ar = uResolution.x / max(uResolution.y, 1.0);
+            vec2 p = vec2((uv.x - 0.5) * ar, uv.y - 0.5);
+
+            vec3 base = mix(vec3(0.020,0.000,0.040), vec3(0.020,0.000,0.080), uScroll); // Mudar a cor do fundo 
+            vec3 wave = mix(vec3(1.000,0.000,0.498), vec3(0.439,0.000,1.000), uScroll); // Mudar a cor da onda 
+            vec3 glow = mix(vec3(0.000,0.941,1.000), vec3(1.000,0.000,0.498), uScroll); // Mudar a cor de alguma coisa ai
+
+            float w = sin(p.x * 6.0 + uTime * 0.6 + uScroll * 6.2831) * 0.5
+                    + sin(p.y * 4.0 - uTime * 0.4) * 0.5;
+            float band = smoothstep(0.6, 0.0, abs(p.y * 2.0 + w * 0.35));
+
+            float d = length(p);
+            float halo = exp(-d * 2.4) * (0.45 + 0.25 * sin(uTime * 0.8));
+
+            vec3 col = base;
+            col += wave * band * 0.28;
+            col += glow * halo * 0.35;
+            col *= 1.0 - 0.55 * smoothstep(0.25, 1.1, d);
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      })
+    ));
+
+    /* ------------ Iluminação 3D ------------ */
+    scene.add(new THREE.AmbientLight(0x200530, 0.2));
+    
+    const spot = new THREE.SpotLight(0xff007f, 15.0, 0, Math.PI / 4, 0.4, 1.4);
+    spot.position.set(5, 6, 5);
+    scene.add(spot);
+
+    const rim = new THREE.DirectionalLight(0x00f0ff, 12.0);
+    rim.position.set(-6, 1, -4);
+    scene.add(rim);
+
+    const fill = new THREE.DirectionalLight(0x9d00ff, 1.0);
+    fill.position.set(0, -5, 2);
+    scene.add(fill);
+
+    const key = new THREE.PointLight(0xffffff, 30, 0, 2);
+    key.position.set(2.5, 2.5, 5);
+    scene.add(key);
+
+    /* ------------ Objeto Bola de Boliche 3D ------------ */
+    const ballGroup = new THREE.Group();
+    scene.add(ballGroup);
+
+    function proceduralBall() {
+      const mesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.5, 64, 64),
+        new THREE.MeshPhysicalMaterial({
+          color: 0x3a0f45,
+          roughness: 0.22,
+          metalness: 0.45,
+          emissive: 0x14001c,
+          emissiveIntensity: 1.0,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.15
+        })
+      );
+      ballGroup.add(mesh);
+
+      const holeMat = new THREE.MeshStandardMaterial({ color: 0x000000, roughness: 0.9, metalness: 0.0 });
+      [[-0.32, 0.35], [0.32, 0.35], [0, -0.15]].forEach(([x, y]) => {
+        const hole = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.14, 0.5, 24), holeMat);
+        hole.position.set(x, y, 1.32);
+        hole.rotation.x = Math.PI / 2;
+        ballGroup.add(hole);
+      });
+    }
+
+    proceduralBall();
+
+    new GLTFLoader().load(
+      '3D/bowling_ball.glb',
+      gltf => {
+        ballGroup.clear();
+        const model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3()).length() || 1;
+        model.scale.setScalar(6 / size);
+        box.getCenter(new THREE.Vector3()).multiplyScalar(-3 / size);
+        ballGroup.add(model);
+      },
+      undefined,
+      () => { }
+    );
+
+    /* ------------ Partículas Flutuantes ------------ */
+    const COUNT = 400;
+    const pPos = new Float32Array(COUNT * 3);
+    const pCol = new Float32Array(COUNT * 3);
+    const pSeed = new Float32Array(COUNT);
+    const pink = new THREE.Color(0xff007f);
+    const cyan = new THREE.Color(0x00f0ff);
+
+    for (let i = 0; i < COUNT; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 16;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 10 - 2;
+      pSeed[i] = Math.random() * 100;
+
+      const c = Math.random() < 0.6 ? pink : cyan;
+      pCol[i * 3] = c.r;
+      pCol[i * 3 + 1] = c.g;
+      pCol[i * 3 + 2] = c.b;
+    }
+
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+
+    const points = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      size: 0.07,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    }));
+    scene.add(points);
+
+    /* ------------ Controle de Scroll & Loop de Renderização ------------ */
+    let targetScroll = 0, currentScroll = 0, velocity = 0;
+
+    function readScroll() {
+      const max = document.body.scrollHeight - innerHeight;
+      targetScroll = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    }
+    addEventListener('scroll', readScroll, { passive: true });
+    readScroll();
+
+    const clock = new THREE.Clock();
+    const particlePositionAttribute = pGeo.attributes.position;
+    const particlePositions = particlePositionAttribute.array;
+
+    function tick() {
+      const t = clock.getElapsedTime();
+      const prev = currentScroll;
+      currentScroll += (targetScroll - currentScroll) * 0.025;
+      velocity = currentScroll - prev;
+
+      /* Animação da bola conforme a rolagem */
+      ballGroup.rotation.y = currentScroll * Math.PI * 2;
+      ballGroup.rotation.x = Math.sin(currentScroll * Math.PI * 2) * 0.35 + Math.sin(t * 0.3) * 0.05;
+      ballGroup.position.y = Math.sin(t * 0.6) * 0.12;
+      ballGroup.position.x = 2.4 + Math.sin(currentScroll * Math.PI * 2) * 0.9;
+
+      /* Animação das partículas */
+      const arr = particlePositions;
+      for (let i = 0; i < COUNT; i++) {
+        const s = pSeed[i];
+        arr[i * 3] += Math.sin(t * 0.4 + s) * 0.0018 + velocity * 2.5;
+        arr[i * 3 + 1] += Math.cos(t * 0.35 + s) * 0.0022 - velocity * 4.0;
+
+        if (arr[i * 3 + 1] > 6) arr[i * 3 + 1] = -6;
+        if (arr[i * 3 + 1] < -6) arr[i * 3 + 1] = 6;
+        if (arr[i * 3] > 8) arr[i * 3] = -8;
+        if (arr[i * 3] < -8) arr[i * 3] = 8;
+      }
+      particlePositionAttribute.needsUpdate = true;
+      points.rotation.y = t * 0.02;
+
+      bgUniforms.uTime.value = t;
+      bgUniforms.uScroll.value = currentScroll;
+
+      renderer.autoClear = true;
+      renderer.render(bgScene, bgCamera);
+      renderer.autoClear = false;
+      renderer.render(scene, camera);
+      renderer.autoClear = true;
+
+      requestAnimationFrame(tick);
+    }
+    tick();
+
+    /* Redimensionamento Responsivo */
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.fov = innerWidth < 820 ? 65 : 45;
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(innerWidth, innerHeight);
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+      bgUniforms.uResolution.value.set(innerWidth, innerHeight);
+    });
+
+
+
+
+  </script>
+  <script src="menu.js" defer></script>
+  <!-- Widget oficial VLibras 7.0: inicialização automática. -->
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js" defer></script>
+    
+  
+</body>
+</html>

@@ -1,0 +1,220 @@
+/* DISCOBOWL — PÁGINA NOSSA EQUIPE
+   Mantém a estética neon rosa/ciano, preto e tipografia do site do Drive.
+   IMPORTANTE: este projeto usa a pasta "Fontes" (com S) e arquivos em minúsculas.
+   Essas declarações corrigem os caminhos encontrados em tipografia.css.
+*/
+@font-face {
+  font-family: 'Milany';
+  src: url('Fontes/milany/milany-regular.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nexa';
+  src: url('Fontes/nexa/nexa-extralight.ttf') format('truetype');
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nexa';
+  src: url('Fontes/nexa/nexa-heavy.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DiscoBowl Nav';
+  src: url('Fontes/nexa/nexa-heavy.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --equipe-pink: #ff43bd;
+  --equipe-cyan: #7aeaff;
+  --equipe-violet: #9d00ff;
+  --equipe-bg: #05020a;
+  --equipe-text: #e2ddef;
+}
+*, *::before, *::after {box-sizing: border-box;}
+html {scroll-behavior: smooth;}
+body.db-page-equipe {
+  margin: 0;
+  background: var(--equipe-bg);
+  color: var(--equipe-text);
+  font-family: 'Nexa', 'Outfit', Arial, sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+.db-page-equipe .site-header {position: sticky;}
+.db-page-equipe a {color: inherit;}
+.db-page-equipe h1, .db-page-equipe h2, .db-page-equipe h3, .db-page-equipe p {margin: 0;}
+.db-page-equipe button {cursor: pointer;}
+.db-page-equipe .container-equipe {width: min(calc(100% - 56px), 1240px);margin-inline: auto;}
+.db-page-equipe .equipe-page {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 530px 360px at 8% 14%, rgba(157,0,255,.14), transparent 73%),
+    radial-gradient(ellipse 510px 360px at 92% 30%, rgba(255,0,127,.12), transparent 75%),
+    radial-gradient(ellipse 450px 260px at 30% 92%, rgba(0,240,255,.08), transparent 80%),
+    var(--equipe-bg);
+}
+.db-page-equipe .equipe-page__grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(122,234,255,.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(122,234,255,.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, black, transparent 76%);
+}
+/* Abertura */
+.db-page-equipe .equipe-hero {position:relative;padding: 82px 0 64px;border-bottom:1px solid rgba(255,255,255,.13);}
+.db-page-equipe .equipe-tag {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--equipe-cyan); font-weight: 700; font-size: 11px; letter-spacing: .20em;
+}
+.db-page-equipe .equipe-tag__dot {width:7px;height:7px;border-radius:50%;background:var(--equipe-cyan);box-shadow:0 0 13px var(--equipe-cyan);flex:none;}
+.db-page-equipe .equipe-tag__line {width:42px;height:1px;background:rgba(122,234,255,.5);}
+.db-page-equipe .equipe-hero h1 {
+  margin-top:18px;
+  font:400 clamp(60px, 8.7vw, 114px)/1.06 'Milany', Georgia, cursive;
+  letter-spacing:.008em;
+  color:#fff;
+  text-shadow: 0 0 33px rgba(255,0,127,.17);
+}
+.db-page-equipe .equipe-hero h1 em,
+.db-page-equipe .equipe-section-heading h2 em,
+.db-page-equipe .equipe-juntos h2 em {
+  color:var(--equipe-pink);font-style:normal;text-shadow:0 0 21px rgba(255,67,189,.33);
+}
+.db-page-equipe .equipe-hero__descricao {max-width:610px;margin-top:18px;font-size:17px;line-height:1.75;color:#c9c0d9;}
+.db-page-equipe .equipe-hero__orb {
+  position:absolute;right:4%;top:53px;width:154px;height:154px;border:1px solid rgba(122,234,255,.6);border-radius:50%;
+  box-shadow: 0 0 46px rgba(122,234,255,.07), inset 0 0 37px rgba(255,67,189,.06);
+  display:grid;place-items:center;color:var(--equipe-cyan);transform:rotate(-16deg);
+}
+.db-page-equipe .equipe-hero__orb::before{content:'';position:absolute;inset:15px;border:1px dashed rgba(255,67,189,.68);border-radius:50%;}
+.db-page-equipe .equipe-hero__orb span{font-size:54px;text-shadow:0 0 25px var(--equipe-cyan);}
+/* Títulos */
+.db-page-equipe .integrantes {padding-top:60px;}
+.db-page-equipe .equipe-kicker {font-size:11px;letter-spacing:.22em;color:var(--equipe-cyan);font-weight:700;margin-bottom:12px;}
+.db-page-equipe .equipe-section-heading {display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:28px;}
+.db-page-equipe .equipe-section-heading h2,
+.db-page-equipe .equipe-juntos h2 {font:400 clamp(34px,4.5vw,62px)/1.12 'Milany',Georgia,cursive;color:#fff;}
+.db-page-equipe .equipe-count {display:flex;align-items:baseline;gap:9px;font:700 34px/1 'Nexa',Arial,sans-serif;color:var(--equipe-pink);}
+.db-page-equipe .equipe-count small {font:700 10px/1 'Nexa',Arial,sans-serif;letter-spacing:.15em;color:#b3a7c4;}
+/* Cards */
+.db-page-equipe .integrantes-grid {display:grid;grid-template-columns: repeat(4,minmax(0,1fr));gap:20px;}
+.db-page-equipe .integrante-card {
+  overflow:hidden;min-width:0;position:relative;background:linear-gradient(160deg,#130b22,#090711 86%);
+  border:1px solid rgba(122,234,255,.24);border-radius:15px;
+  box-shadow:0 15px 35px rgba(0,0,0,.15);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.db-page-equipe .integrante-card:nth-child(even) {border-color:rgba(255,67,189,.29);}
+.db-page-equipe .integrante-card:hover {transform:translateY(-8px);border-color:var(--equipe-pink);box-shadow:0 16px 45px rgba(255,67,189,.18);}
+.db-page-equipe .integrante-card__foto {height:auto;aspect-ratio: 4 / 4.9;position:relative;overflow:hidden;background:linear-gradient(145deg,#1b1035,#0f1234 55%,#22102b);}
+.db-page-equipe .integrante-card:nth-child(2) .integrante-card__foto{background:linear-gradient(145deg,#201029,#112b3f 65%,#120c26);}
+.db-page-equipe .integrante-card:nth-child(3) .integrante-card__foto{background:linear-gradient(145deg,#122c3b,#1a1034 65%,#20102a);}
+.db-page-equipe .integrante-card:nth-child(4) .integrante-card__foto{background:linear-gradient(145deg,#220e35,#261031 60%,#102d3b);}
+.db-page-equipe .integrante-card__foto::after {content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(4,2,10,.45),transparent 48%);pointer-events:none;}
+.db-page-equipe .integrante-card__foto > img, .db-page-equipe .equipe-juntos__foto > img {position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;z-index:1;}
+.db-page-equipe .integrante-card__foto > img[hidden], .db-page-equipe .equipe-juntos__foto > img[hidden] {display:none;}
+.db-page-equipe .foto-espaco {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:16px;font-weight:700;letter-spacing:.18em;color:rgba(255,255,255,.7);text-align:center;}
+.db-page-equipe .foto-espaco::before{content:'';position:absolute;inset:14px;border:1px dashed rgba(255,255,255,.13);border-radius:6px;}
+.db-page-equipe .foto-espaco__simbolo {display:grid;place-items:center;width:54px;height:54px;border:1px solid rgba(122,234,255,.52);border-radius:50%;font-size:36px;font-weight:300;color:var(--equipe-cyan);box-shadow:0 0 27px rgba(0,240,255,.07);}
+.db-page-equipe .foto-espaco small {font-size:8px;letter-spacing:.16em;color:rgba(255,255,255,.42);}
+.db-page-equipe .integrante-card__numero {position:absolute;top:17px;left:17px;z-index:3;padding:8px 9px;border:1px solid rgba(255,255,255,.24);border-radius:5px;background:rgba(5,2,10,.58);font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--equipe-cyan);}
+.db-page-equipe .integrante-card__info {position:relative;min-height:90px;padding:21px 17px 19px;border-top:1px solid rgba(255,255,255,.1);}
+.db-page-equipe .integrante-card__info h3 {font-size:16px;font-weight:700;color:#fff;line-height:1.3;}
+.db-page-equipe .integrante-card__info p {margin-top:9px;font-size:12px;color:#b3a7c4;}
+.db-page-equipe .integrante-card__info > span {position:absolute;right:17px;top:29px;font-size:19px;color:var(--equipe-pink);}
+/* Foto de grupo */
+.db-page-equipe .equipe-juntos {padding:89px 0 105px;}
+.db-page-equipe .equipe-juntos__heading {display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:28px;}
+.db-page-equipe .equipe-juntos__heading > p:last-child {margin-top:13px;font-size:15px;line-height:1.5;color:#b7aec9;}
+.db-page-equipe .equipe-juntos__foto {position:relative;display:block;margin:0;min-height:390px;overflow:hidden;border:1px solid rgba(255,67,189,.38);border-radius:17px;background:linear-gradient(112deg,#150c28,#101a30 60%,#270e29);box-shadow:0 18px 55px rgba(0,0,0,.25),0 0 45px rgba(157,0,255,.07);}
+.db-page-equipe .equipe-juntos__foto img {object-position:center center;}
+.db-page-equipe .equipe-juntos__foto::after {content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(to top,rgba(4,2,10,.7) 0%,transparent 40%);pointer-events:none;}
+.db-page-equipe .foto-espaco--grupo {font-size:20px;}
+.db-page-equipe .foto-espaco--grupo .foto-espaco__simbolo {width:67px;height:67px;font-size:44px;}
+.db-page-equipe .equipe-juntos__foto figcaption {position:absolute;bottom:25px;left:30px;right:30px;z-index:3;display:flex;align-items:center;gap:14px;color:white;font-size:12px;font-weight:700;letter-spacing:.2em;}
+.db-page-equipe .equipe-juntos__foto figcaption span {color:var(--equipe-pink);font-size:18px;}
+/* Rodapé */
+.db-page-equipe .equipe-footer {display:flex;justify-content:space-between;gap:12px;padding:28px max(28px, calc((100vw - 1240px)/2));border-top:1px solid rgba(255,255,255,.12);background:#080411;color:#aba2bb;font-size:10px;font-weight:700;letter-spacing:.14em;}
+.db-page-equipe .equipe-footer b {color:var(--equipe-pink);margin-left:8px;}
+@media (max-width:1150px){
+  .db-page-equipe .integrantes-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .db-page-equipe .integrante-card__foto {aspect-ratio:4/3.9;}
+}
+@media (max-width:760px){
+  .db-page-equipe .equipe-hero {padding-top:65px;padding-bottom:48px;}
+  .db-page-equipe .equipe-hero__orb {width:88px;height:88px;top:42px;right:0;opacity:.6;}
+  .db-page-equipe .equipe-hero__orb span {font-size:32px;}
+  .db-page-equipe .equipe-hero__orb::before {inset:10px;}
+  .db-page-equipe .equipe-hero__descricao {font-size:15px;max-width:500px;}
+  .db-page-equipe .integrantes {padding-top:43px;}
+  .db-page-equipe .equipe-juntos {padding:68px 0 70px;}
+  .db-page-equipe .equipe-juntos__foto {min-height:310px;}
+}
+@media (max-width:600px){
+  .db-page-equipe .container-equipe {width:min(calc(100% - 36px),440px);}
+  .db-page-equipe .equipe-tag {font-size:9px;gap:8px;letter-spacing:.12em;}
+  .db-page-equipe .equipe-tag__line {width:20px;}
+  .db-page-equipe .equipe-hero h1 {font-size:clamp(51px,13vw,76px);}
+  .db-page-equipe .equipe-hero__orb {opacity:.24;}
+  .db-page-equipe .equipe-section-heading {align-items:start;}
+  .db-page-equipe .equipe-count {font-size:28px;}
+  .db-page-equipe .equipe-count small {display:none;}
+  .db-page-equipe .integrantes-grid {grid-template-columns:1fr;gap:19px;}
+  .db-page-equipe .integrante-card__foto {aspect-ratio:4/4.1;}
+  .db-page-equipe .integrante-card__info {min-height:83px;}
+  .db-page-equipe .equipe-juntos__heading h2 {max-width:380px;}
+  .db-page-equipe .equipe-juntos__foto {min-height:250px;}
+  .db-page-equipe .equipe-juntos__foto figcaption {font-size:10px;left:16px;bottom:16px;}
+  .db-page-equipe .equipe-footer {flex-direction:column;align-items:center;text-align:center;padding:24px 18px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .db-page-equipe *, .db-page-equipe *::before, .db-page-equipe *::after {transition-duration:.01ms !important;}
+}
+
+
+/* --------------------------------------------------------------
+   AJUSTE DAS FOTOS — imagens originais fornecidas pela equipe
+   -------------------------------------------------------------- */
+/* Os retratos foram recortados para retirar as bordas pretas 
+   existentes dentro dos arquivos PNG. */
+.db-page-equipe .integrante-card__foto > img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Mantém a imagem coletiva inteira, mesmo sendo quadrada.
+   Mude 880px para controlar a largura da foto em desktop. */
+.db-page-equipe .equipe-juntos__foto {
+  width: min(60%, 780px);
+  min-height: 0;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+}
+.db-page-equipe .equipe-juntos__foto > img {
+  position: static;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+/* Legenda fora da foto para não cobrir nenhum integrante. */
+.db-page-equipe .equipe-juntos__foto figcaption {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  padding: 18px 22px;
+  background: #090711;
+}
+.db-page-equipe .equipe-juntos__foto::after { display: none; }
